@@ -19,6 +19,8 @@ Team of 5 members, approved by the instructor.
 
 Presentation order: Michellepreet Kaur (introduction, PS01), Dhruv Singh (PS02), Bikash Kumar (PS03), Tushar Raj (PS04), Arkaprava Dey (PS05, then PS06 with the whole team).
 
+Slides: [`08_Presentation/Aero360_Presentation.pptx`](08_Presentation/Aero360_Presentation.pptx)
+
 Each owner is responsible for their statement end to end: the question, eligibility rules, query, reconciliation, chart and conclusion.
 
 ## Problem statements
@@ -68,6 +70,7 @@ project/
 │   └── outputs/               results (CSV), pipelines (JSON), reconciliation checks
 ├── 06_Dashboard/              fallback_screenshots/ of the Atlas Charts dashboards (overview, one per PS, original single dashboard)
 ├── 07_Documentation/          metric specification, data dictionary and model
+├── 08_Presentation/          Aero360_Presentation.pptx (slide deck)
 ├── requirements.txt
 └── .env.example
 ```

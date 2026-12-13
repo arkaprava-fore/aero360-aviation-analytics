@@ -1,0 +1,31 @@
+[
+  {
+    "$group": {
+      "_id": "$OriginAirportID",
+      "code": {
+        "$first": "$Origin"
+      },
+      "city": {
+        "$first": "$OriginCityName"
+      },
+      "scheduled_departures": {
+        "$sum": 1
+      },
+      "cancelled": {
+        "$sum": "$Cancelled"
+      }
+    }
+  },
+  {
+    "$match": {
+      "scheduled_departures": {
+        "$gte": 5000
+      }
+    }
+  },
+  {
+    "$sort": {
+      "scheduled_departures": -1
+    }
+  }
+]

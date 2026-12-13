@@ -1,0 +1,179 @@
+[
+  {
+    "$match": {}
+  },
+  {
+    "$group": {
+      "_id": {
+        "o": "$_id.o",
+        "d": "$_id.d",
+        "c": "$_id.c"
+      },
+      "pax": {
+        "$sum": "$pax"
+      },
+      "fare_pax": {
+        "$sum": "$fare_pax"
+      },
+      "fare_sum": {
+        "$sum": "$fare_sum"
+      },
+      "dg": {
+        "$first": "$dg"
+      },
+      "miles": {
+        "$first": "$miles"
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "o": "$_id.o",
+        "d": "$_id.d"
+      },
+      "fare_pax": {
+        "$sum": "$fare_pax"
+      },
+      "fare_sum": {
+        "$sum": "$fare_sum"
+      },
+      "dg": {
+        "$first": "$dg"
+      },
+      "miles": {
+        "$first": "$miles"
+      },
+      "carriers": {
+        "$push": {
+          "$cond": [
+            {
+              "$ne": [
+                "$_id.c",
+                "99"
+              ]
+            },
+            {
+              "c": "$_id.c",
+              "pax": "$pax"
+            },
+            "$$REMOVE"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$match": {
+      "fare_pax": {
+        "$gte": 100
+      }
+    }
+  },
+  {
+    "$addFields": {
+      "share_pax": {
+        "$sum": "$carriers.pax"
+      }
+    }
+  },
+  {
+    "$match": {
+      "share_pax": {
+        "$gt": 0
+      }
+    }
+  },
+  {
+    "$addFields": {
+      "shares": {
+        "$map": {
+          "input": "$carriers",
+          "as": "x",
+          "in": {
+            "c": "$$x.c",
+            "s": {
+              "$divide": [
+                "$$x.pax",
+                "$share_pax"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "origin": "$_id.o",
+      "dest": "$_id.d",
+      "distance_group": "$dg",
+      "nonstop_miles": "$miles",
+      "fare_eligible_pax": "$fare_pax",
+      "share_pax": 1,
+      "mean_fare": {
+        "$round": [
+          {
+            "$divide": [
+              "$fare_sum",
+              "$fare_pax"
+            ]
+          },
+          2
+        ]
+      },
+      "hhi": {
+        "$round": [
+          {
+            "$sum": {
+              "$map": {
+                "input": "$shares",
+                "in": {
+                  "$pow": [
+                    {
+                      "$multiply": [
+                        "$$this.s",
+                        100
+                      ]
+                    },
+                    2
+                  ]
+                }
+              }
+            }
+          },
+          1
+        ]
+      },
+      "carriers_1pct": {
+        "$size": {
+          "$filter": {
+            "input": "$shares",
+            "cond": {
+              "$gte": [
+                "$$this.s",
+                0.01
+              ]
+            }
+          }
+        }
+      },
+      "top_carrier": {
+        "$first": {
+          "$sortArray": {
+            "input": "$shares",
+            "sortBy": {
+              "s": -1
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "$sort": {
+      "fare_eligible_pax": -1
+    }
+  }
+]

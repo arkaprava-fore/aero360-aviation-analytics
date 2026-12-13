@@ -1,0 +1,61 @@
+check,month,direction,rows_total,rows_matched,rows_unmatched,pct_rows_matched,distinct_keys,distinct_keys_unmatched
+flights carrier -> airlines,04,DOT_ID_Reporting_Airline -> airline_id,597919,597919,0,100.0,13,0
+flights origin -> airports,04,OriginAirportID -> airport_id,597919,597919,0,100.0,342,0
+flights dest -> airports,04,DestAirportID -> airport_id,597919,597919,0,100.0,342,0
+T-100 carrier -> airlines,04,AIRLINE_ID -> airline_id,37544,37544,0,100.0,129,0
+T-100 origin -> airports,04,ORIGIN_AIRPORT_ID -> airport_id,37544,37544,0,100.0,840,0
+T-100 dest -> airports,04,DEST_AIRPORT_ID -> airport_id,37544,37544,0,100.0,841,0
+market reporting carrier -> airlines,04,RpCarrierAirlineID -> airline_id,20369717,20369717,0,100.0,66,0
+market origin -> airports,04,OriginAirportID -> airport_id,20369717,20369696,21,99.9999,625,0
+market dest -> airports,04,DestAirportID -> airport_id,20369717,20369642,75,99.9996,624,0
+ticket reporting carrier -> airlines,04,RpCarrierAirlineID -> airline_id,12835558,12835558,0,100.0,66,0
+ticket issuing carrier -> airlines,04,IssuingCarrierAirlineID -> airline_id,12835558,12833163,2395,99.9813,85,2
+ticket origin -> airports,04,OriginAirportID -> airport_id,12835558,12835554,4,100.0,624,0
+market ItinID -> ticket ItinID,04,market rows whose itinerary is in Ticket,20369717,20369717,0,100.0,12835558,0
+ticket ItinID -> market ItinID,04,tickets that have at least one market,12835558,12835558,0,100.0,12835558,0
+markets per itinerary (4 = 4 or more),04,1 market(s),5535947,,,,,
+markets per itinerary (4 = 4 or more),04,2 market(s),7077648,,,,,
+markets per itinerary (4 = 4 or more),04,3 market(s),210927,,,,,
+markets per itinerary (4 = 4 or more),04,4 market(s),11036,,,,,
+on-time route -> T-100 route,04,flights whose carrier+origin+dest exists in T-100 passenger service,597919,597909,10,99.9983,9891,10
+T-100 route -> on-time route (on-time carriers only),04,T-100 departures of on-time reporting carriers whose route is in On-Time,596598,593546,3052,99.4884,11825,1944
+flights carrier -> airlines,05,DOT_ID_Reporting_Airline -> airline_id,611735,611735,0,100.0,13,0
+flights origin -> airports,05,OriginAirportID -> airport_id,611735,611735,0,100.0,347,0
+flights dest -> airports,05,DestAirportID -> airport_id,611735,611735,0,100.0,347,0
+T-100 carrier -> airlines,05,AIRLINE_ID -> airline_id,38859,38859,0,100.0,131,0
+T-100 origin -> airports,05,ORIGIN_AIRPORT_ID -> airport_id,38859,38859,0,100.0,898,0
+T-100 dest -> airports,05,DEST_AIRPORT_ID -> airport_id,38859,38859,0,100.0,898,0
+market reporting carrier -> airlines,05,RpCarrierAirlineID -> airline_id,21322235,21322235,0,100.0,65,0
+market origin -> airports,05,OriginAirportID -> airport_id,21322235,21322203,32,99.9998,629,0
+market dest -> airports,05,DestAirportID -> airport_id,21322235,21322181,54,99.9997,631,0
+ticket reporting carrier -> airlines,05,RpCarrierAirlineID -> airline_id,13517709,13517709,0,100.0,65,0
+ticket issuing carrier -> airlines,05,IssuingCarrierAirlineID -> airline_id,13517709,13513990,3719,99.9725,89,4
+ticket origin -> airports,05,OriginAirportID -> airport_id,13517709,13517701,8,99.9999,629,0
+market ItinID -> ticket ItinID,05,market rows whose itinerary is in Ticket,21322235,21322235,0,100.0,13517709,0
+ticket ItinID -> market ItinID,05,tickets that have at least one market,13517709,13517709,0,100.0,13517709,0
+markets per itinerary (4 = 4 or more),05,1 market(s),5956839,,,,,
+markets per itinerary (4 = 4 or more),05,2 market(s),7330180,,,,,
+markets per itinerary (4 = 4 or more),05,3 market(s),219173,,,,,
+markets per itinerary (4 = 4 or more),05,4 market(s),11517,,,,,
+on-time route -> T-100 route,05,flights whose carrier+origin+dest exists in T-100 passenger service,611735,611705,30,99.9951,10068,28
+T-100 route -> on-time route (on-time carriers only),05,T-100 departures of on-time reporting carriers whose route is in On-Time,610239,607096,3143,99.485,12070,2030
+flights carrier -> airlines,06,DOT_ID_Reporting_Airline -> airline_id,607577,607577,0,100.0,12,0
+flights origin -> airports,06,OriginAirportID -> airport_id,607577,607577,0,100.0,351,0
+flights dest -> airports,06,DestAirportID -> airport_id,607577,607577,0,100.0,351,0
+T-100 carrier -> airlines,06,AIRLINE_ID -> airline_id,38487,38487,0,100.0,137,0
+T-100 origin -> airports,06,ORIGIN_AIRPORT_ID -> airport_id,38487,38487,0,100.0,956,0
+T-100 dest -> airports,06,DEST_AIRPORT_ID -> airport_id,38487,38487,0,100.0,957,0
+market reporting carrier -> airlines,06,RpCarrierAirlineID -> airline_id,21733983,21733983,0,100.0,65,0
+market origin -> airports,06,OriginAirportID -> airport_id,21733983,21733964,19,99.9999,650,0
+market dest -> airports,06,DestAirportID -> airport_id,21733983,21733929,54,99.9998,651,0
+ticket reporting carrier -> airlines,06,RpCarrierAirlineID -> airline_id,13822006,13822006,0,100.0,65,0
+ticket issuing carrier -> airlines,06,IssuingCarrierAirlineID -> airline_id,13822006,13817823,4183,99.9697,88,4
+ticket origin -> airports,06,OriginAirportID -> airport_id,13822006,13822001,5,100.0,646,0
+market ItinID -> ticket ItinID,06,market rows whose itinerary is in Ticket,21733983,21733983,0,100.0,13822006,0
+ticket ItinID -> market ItinID,06,tickets that have at least one market,13822006,13822006,0,100.0,13822006,0
+markets per itinerary (4 = 4 or more),06,1 market(s),6184068,,,,,
+markets per itinerary (4 = 4 or more),06,2 market(s),7379029,,,,,
+markets per itinerary (4 = 4 or more),06,3 market(s),245656,,,,,
+markets per itinerary (4 = 4 or more),06,4 market(s),13253,,,,,
+on-time route -> T-100 route,06,flights whose carrier+origin+dest exists in T-100 passenger service,607577,607573,4,99.9993,9497,4
+T-100 route -> on-time route (on-time carriers only),06,T-100 departures of on-time reporting carriers whose route is in On-Time,602243,598428,3815,99.3665,12022,2529

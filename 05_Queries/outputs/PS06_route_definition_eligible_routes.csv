@@ -1,0 +1,4 @@
+stage,routes,ontime_flights,t100_passengers
+all routes (any source),13262,1817231,220238636
+in all three sources,6589,1817227,214533315
+in all three and DB1C nonstop fare sample >= 100,6318,1801854,213412099

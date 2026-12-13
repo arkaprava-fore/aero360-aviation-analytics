@@ -1,0 +1,96 @@
+[
+  {
+    "$match": {
+      "flag_surface_segment": 0
+    }
+  },
+  {
+    "$project": {
+      "o": "$Origin",
+      "d": "$Dest",
+      "c": "$MktCarrier",
+      "ns": {
+        "$cond": [
+          {
+            "$eq": [
+              "$MktCoupons",
+              1
+            ]
+          },
+          1,
+          0
+        ]
+      },
+      "p": "$Passengers",
+      "dg": "$MktDistanceGroup",
+      "mi": "$NonStopMiles",
+      "fe": {
+        "$cond": [
+          {
+            "$gt": [
+              {
+                "$ifNull": [
+                  "$MktAmount",
+                  0
+                ]
+              },
+              0
+            ]
+          },
+          1,
+          0
+        ]
+      },
+      "amt": "$MktAmount"
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "o": "$o",
+        "d": "$d",
+        "c": "$c",
+        "ns": "$ns"
+      },
+      "pax": {
+        "$sum": "$p"
+      },
+      "fare_pax": {
+        "$sum": {
+          "$multiply": [
+            "$fe",
+            "$p"
+          ]
+        }
+      },
+      "fare_sum": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                "$fe",
+                1
+              ]
+            },
+            {
+              "$multiply": [
+                "$amt",
+                "$p"
+              ]
+            },
+            0
+          ]
+        }
+      },
+      "dg": {
+        "$first": "$dg"
+      },
+      "miles": {
+        "$first": "$mi"
+      }
+    }
+  },
+  {
+    "$out": "ps05_od_carrier"
+  }
+]

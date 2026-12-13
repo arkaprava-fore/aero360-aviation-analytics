@@ -1,0 +1,147 @@
+table,month,check,rows_flagged,rows_total,pct,action
+flights,04,values that failed a numeric cast,0,597919,0.0,none expected; would be NULL
+flights,04,cancelled flights,5402,597919,0.9035,kept; excluded from on-time % via flag_arrival_eligible
+flights,04,diverted flights,1311,597919,0.2193,kept; excluded from on-time % via flag_arrival_eligible
+flights,04,arrival-eligible flights (denominator for on-time %),591206,597919,98.8773,flag_arrival_eligible=1
+flights,04,not cancelled/diverted but ArrDelay missing,0,597919,0.0,flagged flag_missing_arrival; not imputed
+flights,04,scheduled elapsed time <= 0,1,597919,0.0002,flagged flag_bad_scheduled_elapsed; not used for duration metrics
+flights,04,cancelled but ArrDelay present (inconsistent),0,597919,0.0,none expected
+flights,04,CancellationCode present iff Cancelled=1 (mismatches),0,597919,0.0,none expected
+flights,04,ArrDelay>=15 without delay-cause minutes,0,597919,0.0,reported as-is; BTS fills causes for 15+ min arrivals
+flights,04,delay causes do not sum to ArrDelayMinutes,20,597919,0.0033,reported as-is
+flights,04,early departures (negative DepDelay),359881,597919,60.1889,"valid, kept (context PDF: keep negative delays)"
+flights,04,early arrivals (negative ArrDelay),375331,597919,62.7729,"valid, kept"
+flights,04,FlightDate outside the file month,0,597919,0.0,none expected
+flights,04,negative taxi time or non-positive distance,0,597919,0.0,none expected
+flights,04,reconciliation: sum ArrDelay staged=2828551 cleaned=2828551; sum Distance staged=504055440 cleaned=504055440,0,597919,0.0,0 = totals identical
+flights,05,values that failed a numeric cast,0,611735,0.0,none expected; would be NULL
+flights,05,cancelled flights,5655,611735,0.9244,kept; excluded from on-time % via flag_arrival_eligible
+flights,05,diverted flights,1734,611735,0.2835,kept; excluded from on-time % via flag_arrival_eligible
+flights,05,arrival-eligible flights (denominator for on-time %),604346,611735,98.7921,flag_arrival_eligible=1
+flights,05,not cancelled/diverted but ArrDelay missing,0,611735,0.0,flagged flag_missing_arrival; not imputed
+flights,05,scheduled elapsed time <= 0,0,611735,0.0,flagged flag_bad_scheduled_elapsed; not used for duration metrics
+flights,05,cancelled but ArrDelay present (inconsistent),0,611735,0.0,none expected
+flights,05,CancellationCode present iff Cancelled=1 (mismatches),0,611735,0.0,none expected
+flights,05,ArrDelay>=15 without delay-cause minutes,0,611735,0.0,reported as-is; BTS fills causes for 15+ min arrivals
+flights,05,delay causes do not sum to ArrDelayMinutes,18,611735,0.0029,reported as-is
+flights,05,early departures (negative DepDelay),345456,611735,56.4715,"valid, kept (context PDF: keep negative delays)"
+flights,05,early arrivals (negative ArrDelay),374012,611735,61.1395,"valid, kept"
+flights,05,FlightDate outside the file month,0,611735,0.0,none expected
+flights,05,negative taxi time or non-positive distance,0,611735,0.0,none expected
+flights,05,reconciliation: sum ArrDelay staged=3761367 cleaned=3761367; sum Distance staged=515069781 cleaned=515069781,0,611735,0.0,0 = totals identical
+flights,06,values that failed a numeric cast,0,607577,0.0,none expected; would be NULL
+flights,06,cancelled flights,10019,607577,1.649,kept; excluded from on-time % via flag_arrival_eligible
+flights,06,diverted flights,2363,607577,0.3889,kept; excluded from on-time % via flag_arrival_eligible
+flights,06,arrival-eligible flights (denominator for on-time %),595195,607577,97.9621,flag_arrival_eligible=1
+flights,06,not cancelled/diverted but ArrDelay missing,0,607577,0.0,flagged flag_missing_arrival; not imputed
+flights,06,scheduled elapsed time <= 0,0,607577,0.0,flagged flag_bad_scheduled_elapsed; not used for duration metrics
+flights,06,cancelled but ArrDelay present (inconsistent),0,607577,0.0,none expected
+flights,06,CancellationCode present iff Cancelled=1 (mismatches),0,607577,0.0,none expected
+flights,06,ArrDelay>=15 without delay-cause minutes,0,607577,0.0,reported as-is; BTS fills causes for 15+ min arrivals
+flights,06,delay causes do not sum to ArrDelayMinutes,19,607577,0.0031,reported as-is
+flights,06,early departures (negative DepDelay),312229,607577,51.3892,"valid, kept (context PDF: keep negative delays)"
+flights,06,early arrivals (negative ArrDelay),341841,607577,56.263,"valid, kept"
+flights,06,FlightDate outside the file month,0,607577,0.0,none expected
+flights,06,negative taxi time or non-positive distance,0,607577,0.0,none expected
+flights,06,reconciliation: sum ArrDelay staged=6952724 cleaned=6952724; sum Distance staged=518890276 cleaned=518890276,0,607577,0.0,0 = totals identical
+db1c_market,04,values that failed a numeric cast,0,20369717,0.0,none expected
+db1c_market,04,fare (MktAmount) missing,682,20369717,0.0033,flag_fare_missing; exclude from fare metrics
+db1c_market,04,fare (MktAmount) = 0 (e.g. award/zero-fare tickets),180642,20369717,0.8868,"flag_fare_zero; exclude from fare averages, keep for demand counts"
+db1c_market,04,surface or bus/train segment in market,181770,20369717,0.8924,flag_surface_segment
+db1c_market,04,first flight not in the report month (SchFl month differs),1020977,20369717,5.0122,"kept; RpMonth is the data month, documented"
+db1c_market,04,RpYear/RpMonth outside file month,0,20369717,0.0,none expected
+db1c_market,04,Passengers <> 1 (docs: one row = one passenger),0,20369717,0.0,none expected
+db1c_market,04,negative fare or tax > fare,0,20369717,0.0,reported as-is
+db1c_market,04,origin equals destination,269,20369717,0.0013,reported as-is
+db1c_market,04,ItinID/MktID prefix not 2026+month (docs rule),0,20369717,0.0,reported as-is
+db1c_market,04,carrier ID 99 = market flown on more than one carrier (e.g. AA+MQ regional); 1 = surface segment,1823156,20369717,8.9503,kept; use RpCarrier or MktCarrierGroup for carrier analysis
+db1c_market,04,reconciliation: sum MktAmount staged=4999970172.98 cleaned=4999970172.98,0,20369717,0.0,0 = totals identical
+db1c_market,05,values that failed a numeric cast,0,21322235,0.0,none expected
+db1c_market,05,fare (MktAmount) missing,839,21322235,0.0039,flag_fare_missing; exclude from fare metrics
+db1c_market,05,fare (MktAmount) = 0 (e.g. award/zero-fare tickets),188968,21322235,0.8862,"flag_fare_zero; exclude from fare averages, keep for demand counts"
+db1c_market,05,surface or bus/train segment in market,189770,21322235,0.89,flag_surface_segment
+db1c_market,05,first flight not in the report month (SchFl month differs),1078326,21322235,5.0573,"kept; RpMonth is the data month, documented"
+db1c_market,05,RpYear/RpMonth outside file month,0,21322235,0.0,none expected
+db1c_market,05,Passengers <> 1 (docs: one row = one passenger),0,21322235,0.0,none expected
+db1c_market,05,negative fare or tax > fare,0,21322235,0.0,reported as-is
+db1c_market,05,origin equals destination,396,21322235,0.0019,reported as-is
+db1c_market,05,ItinID/MktID prefix not 2026+month (docs rule),0,21322235,0.0,reported as-is
+db1c_market,05,carrier ID 99 = market flown on more than one carrier (e.g. AA+MQ regional); 1 = surface segment,1954152,21322235,9.1649,kept; use RpCarrier or MktCarrierGroup for carrier analysis
+db1c_market,05,reconciliation: sum MktAmount staged=5287400078.07 cleaned=5287400078.07,0,21322235,0.0,0 = totals identical
+db1c_market,06,values that failed a numeric cast,0,21733983,0.0,none expected
+db1c_market,06,fare (MktAmount) missing,1444,21733983,0.0066,flag_fare_missing; exclude from fare metrics
+db1c_market,06,fare (MktAmount) = 0 (e.g. award/zero-fare tickets),213297,21733983,0.9814,"flag_fare_zero; exclude from fare averages, keep for demand counts"
+db1c_market,06,surface or bus/train segment in market,214098,21733983,0.9851,flag_surface_segment
+db1c_market,06,first flight not in the report month (SchFl month differs),1184091,21733983,5.4481,"kept; RpMonth is the data month, documented"
+db1c_market,06,RpYear/RpMonth outside file month,0,21733983,0.0,none expected
+db1c_market,06,Passengers <> 1 (docs: one row = one passenger),0,21733983,0.0,none expected
+db1c_market,06,negative fare or tax > fare,0,21733983,0.0,reported as-is
+db1c_market,06,origin equals destination,377,21733983,0.0017,reported as-is
+db1c_market,06,ItinID/MktID prefix not 2026+month (docs rule),0,21733983,0.0,reported as-is
+db1c_market,06,carrier ID 99 = market flown on more than one carrier (e.g. AA+MQ regional); 1 = surface segment,1966130,21733983,9.0463,kept; use RpCarrier or MktCarrierGroup for carrier analysis
+db1c_market,06,reconciliation: sum MktAmount staged=5735986217.37 cleaned=5735986217.37,0,21733983,0.0,0 = totals identical
+db1c_ticket,04,fare (TotalAmount) missing,569,12835558,0.0044,flag_fare_missing
+db1c_ticket,04,fare (TotalAmount) = 0,8635,12835558,0.0673,flag_fare_zero; exclude from fare averages
+db1c_ticket,04,surface or bus/train segment in itinerary,177583,12835558,1.3835,flag_surface_segment
+db1c_ticket,04,first flight not in the report month,1358,12835558,0.0106,kept; RpMonth is the data month
+db1c_ticket,04,RpYear/RpMonth outside file month,0,12835558,0.0,none expected
+db1c_ticket,04,Passengers <> 1,0,12835558,0.0,none expected
+db1c_ticket,04,negative fare or tax > fare,0,12835558,0.0,reported as-is
+db1c_ticket,04,"DollarCred <> 0 (field is 0 on every row, so it cannot screen fares)",0,12835558,0.0,documented limitation
+db1c_ticket,04,ItinID prefix not 2026+month,0,12835558,0.0,reported as-is
+db1c_ticket,05,fare (TotalAmount) missing,727,13517709,0.0054,flag_fare_missing
+db1c_ticket,05,fare (TotalAmount) = 0,9787,13517709,0.0724,flag_fare_zero; exclude from fare averages
+db1c_ticket,05,surface or bus/train segment in itinerary,185329,13517709,1.371,flag_surface_segment
+db1c_ticket,05,first flight not in the report month,1184,13517709,0.0088,kept; RpMonth is the data month
+db1c_ticket,05,RpYear/RpMonth outside file month,0,13517709,0.0,none expected
+db1c_ticket,05,Passengers <> 1,0,13517709,0.0,none expected
+db1c_ticket,05,negative fare or tax > fare,0,13517709,0.0,reported as-is
+db1c_ticket,05,"DollarCred <> 0 (field is 0 on every row, so it cannot screen fares)",0,13517709,0.0,documented limitation
+db1c_ticket,05,ItinID prefix not 2026+month,0,13517709,0.0,reported as-is
+db1c_ticket,06,fare (TotalAmount) missing,1300,13822006,0.0094,flag_fare_missing
+db1c_ticket,06,fare (TotalAmount) = 0,10462,13822006,0.0757,flag_fare_zero; exclude from fare averages
+db1c_ticket,06,surface or bus/train segment in itinerary,209400,13822006,1.515,flag_surface_segment
+db1c_ticket,06,first flight not in the report month,1355,13822006,0.0098,kept; RpMonth is the data month
+db1c_ticket,06,RpYear/RpMonth outside file month,0,13822006,0.0,none expected
+db1c_ticket,06,Passengers <> 1,0,13822006,0.0,none expected
+db1c_ticket,06,negative fare or tax > fare,0,13822006,0.0,reported as-is
+db1c_ticket,06,"DollarCred <> 0 (field is 0 on every row, so it cannot screen fares)",0,13822006,0.0,documented limitation
+db1c_ticket,06,ItinID prefix not 2026+month,0,13822006,0.0,reported as-is
+traffic_capacity,04,values that failed a numeric cast,0,37544,0.0,none expected
+traffic_capacity,04,passenger-service rows (CLASS F or L),34120,37544,90.88,flag_passenger_service; load factor uses these only
+traffic_capacity,04,passengers > 0 but seats = 0,0,37544,0.0,flag_pax_without_seats; excluded from load factor
+traffic_capacity,04,passengers exceed seats,2,37544,0.0053,flag_pax_exceed_seats; reported
+traffic_capacity,04,zero departures performed,34,37544,0.0906,flagged; kept
+traffic_capacity,04,YEAR/MONTH outside file month,0,37544,0.0,none expected
+traffic_capacity,04,negative counts or distance,0,37544,0.0,none expected
+traffic_capacity,04,origin equals destination,354,37544,0.9429,reported as-is
+traffic_capacity,04,departures performed > scheduled,1076,37544,2.866,valid for extra sections/charters; reported
+traffic_capacity,04,reconciliation: passengers staged=70410938 cleaned=70410938; seats staged=91733046 cleaned=91733046,0,37544,0.0,0 = totals identical
+traffic_capacity,05,values that failed a numeric cast,0,38859,0.0,none expected
+traffic_capacity,05,passenger-service rows (CLASS F or L),35310,38859,90.867,flag_passenger_service; load factor uses these only
+traffic_capacity,05,passengers > 0 but seats = 0,1,38859,0.0026,flag_pax_without_seats; excluded from load factor
+traffic_capacity,05,passengers exceed seats,2,38859,0.0051,flag_pax_exceed_seats; reported
+traffic_capacity,05,zero departures performed,36,38859,0.0926,flagged; kept
+traffic_capacity,05,YEAR/MONTH outside file month,0,38859,0.0,none expected
+traffic_capacity,05,negative counts or distance,0,38859,0.0,none expected
+traffic_capacity,05,origin equals destination,361,38859,0.929,reported as-is
+traffic_capacity,05,departures performed > scheduled,1233,38859,3.173,valid for extra sections/charters; reported
+traffic_capacity,05,reconciliation: passengers staged=74407017 cleaned=74407017; seats staged=93298139 cleaned=93298139,0,38859,0.0,0 = totals identical
+traffic_capacity,06,values that failed a numeric cast,0,38487,0.0,none expected
+traffic_capacity,06,passenger-service rows (CLASS F or L),34840,38487,90.5241,flag_passenger_service; load factor uses these only
+traffic_capacity,06,passengers > 0 but seats = 0,2,38487,0.0052,flag_pax_without_seats; excluded from load factor
+traffic_capacity,06,passengers exceed seats,10,38487,0.026,flag_pax_exceed_seats; reported
+traffic_capacity,06,zero departures performed,318,38487,0.8263,flagged; kept
+traffic_capacity,06,YEAR/MONTH outside file month,0,38487,0.0,none expected
+traffic_capacity,06,negative counts or distance,0,38487,0.0,none expected
+traffic_capacity,06,origin equals destination,395,38487,1.0263,reported as-is
+traffic_capacity,06,departures performed > scheduled,1198,38487,3.1127,valid for extra sections/charters; reported
+traffic_capacity,06,reconciliation: passengers staged=76214853 cleaned=76214853; seats staged=92610534 cleaned=92610534,0,38487,0.0,0 = totals identical
+airlines,,descriptions without a carrier code,0,1781,0.0,kept; code NULL
+airlines,,duplicate airline_id,0,1781,0.0,none expected
+airports,,BTS airport IDs with more than one code in Q2 facts,1,6923,0.0144,none expected; first code kept
+airports,,codes used by more than one BTS airport ID in Q2 facts,0,6923,0.0,reported
+airports,,"IATA codes repeated in OurAirports (resolved: prefer US, scheduled service)",0,6923,0.0,deterministic tie-break
+airports,,airports used in Q2 facts,1112,6923,16.0624,used_in_q2_facts=1
+airports,,airports used in Q2 facts with no OurAirports match,136,1112,12.2302,kept without coordinates
+airports,,matched OurAirports record outside the US/territories (code clash),5,1112,0.4496,check manually before mapping

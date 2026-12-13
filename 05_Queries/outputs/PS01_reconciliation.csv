@@ -1,0 +1,14 @@
+check,mongodb,duckdb_parquet,match
+eligible airline-routes (>=200),3048,3048,True
+"airline-routes whose numerator, denominator or mean delay differ",0,0,True
+sum of denominators over eligible routes,1208182,1208182,True
+sum of numerators over eligible routes,936266,936266,True
+airline table total scheduled_flights = all cleaned flights,1817231,1817231,True
+airline table total cancelled = all cleaned flights,21076,21076,True
+airline table total diverted = all cleaned flights,5408,5408,True
+airline table total eligible_flights = all cleaned flights,1790747,1790747,True
+airline table total on_time_flights = all cleaned flights,1388782,1388782,True
+scheduled = eligible + cancelled + diverted,1817231,1817231,True
+ArrDelay < 15 agrees with BTS ArrDel15 = 0,1388782,1388782,True
+share of all eligible flights inside the >=200 population: 67.47%,1208182,1790747,info
+"robustness: of the worst 15 at >=300, 11 are also in the worst 15 at >=200; >=300 keeps 1758 routes / 49.7% of eligible flights; new in >=200 top 15: WN BUR SFO; OO MRY SFO; F9 ATL LGA; OO TUS SFO",11,15,info

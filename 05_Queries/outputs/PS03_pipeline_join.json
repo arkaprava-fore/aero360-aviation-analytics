@@ -1,0 +1,108 @@
+[
+  {
+    "$match": {
+      "scheduled": {
+        "$gte": 30
+      }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "ps03_t100_cells",
+      "localField": "_id",
+      "foreignField": "_id",
+      "as": "t"
+    }
+  },
+  {
+    "$unwind": "$t"
+  },
+  {
+    "$match": {
+      "t.seats": {
+        "$gt": 0
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "airline": 1,
+      "airline_id": "$_id.airline_id",
+      "origin": 1,
+      "dest": 1,
+      "month": "$_id.m",
+      "scheduled": 1,
+      "cancelled": 1,
+      "diverted": 1,
+      "CarrierDelay": 1,
+      "WeatherDelay": 1,
+      "NASDelay": 1,
+      "SecurityDelay": 1,
+      "LateAircraftDelay": 1,
+      "seats": "$t.seats",
+      "passengers": "$t.passengers",
+      "departures_performed": "$t.departures_performed",
+      "load_factor": {
+        "$round": [
+          {
+            "$divide": [
+              "$t.passengers",
+              "$t.seats"
+            ]
+          },
+          4
+        ]
+      },
+      "cancellation_rate": {
+        "$round": [
+          {
+            "$divide": [
+              "$cancelled",
+              "$scheduled"
+            ]
+          },
+          4
+        ]
+      },
+      "diversion_rate": {
+        "$round": [
+          {
+            "$cond": [
+              {
+                "$gt": [
+                  {
+                    "$subtract": [
+                      "$scheduled",
+                      "$cancelled"
+                    ]
+                  },
+                  0
+                ]
+              },
+              {
+                "$divide": [
+                  "$diverted",
+                  {
+                    "$subtract": [
+                      "$scheduled",
+                      "$cancelled"
+                    ]
+                  }
+                ]
+              },
+              null
+            ]
+          },
+          4
+        ]
+      }
+    }
+  },
+  {
+    "$sort": {
+      "load_factor": -1,
+      "cancellation_rate": -1
+    }
+  }
+]

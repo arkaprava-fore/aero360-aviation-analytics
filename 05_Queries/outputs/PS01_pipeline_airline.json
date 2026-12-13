@@ -1,0 +1,130 @@
+[
+  {
+    "$group": {
+      "_id": {
+        "airline": "$Reporting_Airline",
+        "airline_id": "$DOT_ID_Reporting_Airline"
+      },
+      "scheduled_flights": {
+        "$sum": 1
+      },
+      "cancelled": {
+        "$sum": "$Cancelled"
+      },
+      "diverted": {
+        "$sum": "$Diverted"
+      },
+      "eligible_flights": {
+        "$sum": "$flag_arrival_eligible"
+      },
+      "on_time_flights": {
+        "$sum": {
+          "$cond": [
+            {
+              "$and": [
+                {
+                  "$eq": [
+                    "$flag_arrival_eligible",
+                    1
+                  ]
+                },
+                {
+                  "$lt": [
+                    "$ArrDelay",
+                    15
+                  ]
+                }
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "sum_arr_delay": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                "$flag_arrival_eligible",
+                1
+              ]
+            },
+            "$ArrDelay",
+            0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "airlines",
+      "localField": "_id.airline_id",
+      "foreignField": "_id",
+      "as": "al"
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "airline": "$_id.airline",
+      "airline_name": {
+        "$first": "$al.airline_name"
+      },
+      "scheduled_flights": 1,
+      "cancelled": 1,
+      "diverted": 1,
+      "eligible_flights": 1,
+      "on_time_flights": 1,
+      "on_time_pct": {
+        "$round": [
+          {
+            "$multiply": [
+              100,
+              {
+                "$divide": [
+                  "$on_time_flights",
+                  "$eligible_flights"
+                ]
+              }
+            ]
+          },
+          2
+        ]
+      },
+      "mean_arr_delay_min": {
+        "$round": [
+          {
+            "$divide": [
+              "$sum_arr_delay",
+              "$eligible_flights"
+            ]
+          },
+          2
+        ]
+      },
+      "cancel_rate_pct": {
+        "$round": [
+          {
+            "$multiply": [
+              100,
+              {
+                "$divide": [
+                  "$cancelled",
+                  "$scheduled_flights"
+                ]
+              }
+            ]
+          },
+          2
+        ]
+      }
+    }
+  },
+  {
+    "$sort": {
+      "on_time_pct": 1
+    }
+  }
+]

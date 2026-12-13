@@ -1,0 +1,33 @@
+table,month,step,rows_before,rows_after,columns,reason
+flights,04,drop empty columns,597919,597919,Div3Airport; Div3AirportID; Div3AirportSeqID; Div3WheelsOn; Div3TotalGTime; Div3LongestGTime; Div3WheelsOff; Div3TailNum; Div4Airport; Div4AirportID; Div4AirportSeqID; Div4WheelsOn; Div4TotalGTime; Div4LongestGTime; Div4WheelsOff; Div4TailNum; Div5Airport; Div5AirportID; Div5AirportSeqID; Div5WheelsOn; Div5TotalGTime; Div5LongestGTime; Div5WheelsOff; Div5TailNum; column109,CSV trailing-comma artefact (column109) and Div3-Div5 fields that are 100% empty in all three months
+flights,04,type columns,597919,597919,52 columns cast to numeric; FlightDate to DATE,"Text-to-number casts; clock times (HHMM), FIPS and flight numbers kept as text"
+flights,04,write cleaned file,597919,597919,all,No rows removed: no exact or key duplicates and every FlightDate is in the month
+flights,05,drop empty columns,611735,611735,Div3Airport; Div3AirportID; Div3AirportSeqID; Div3WheelsOn; Div3TotalGTime; Div3LongestGTime; Div3WheelsOff; Div3TailNum; Div4Airport; Div4AirportID; Div4AirportSeqID; Div4WheelsOn; Div4TotalGTime; Div4LongestGTime; Div4WheelsOff; Div4TailNum; Div5Airport; Div5AirportID; Div5AirportSeqID; Div5WheelsOn; Div5TotalGTime; Div5LongestGTime; Div5WheelsOff; Div5TailNum; column109,CSV trailing-comma artefact (column109) and Div3-Div5 fields that are 100% empty in all three months
+flights,05,type columns,611735,611735,52 columns cast to numeric; FlightDate to DATE,"Text-to-number casts; clock times (HHMM), FIPS and flight numbers kept as text"
+flights,05,write cleaned file,611735,611735,all,No rows removed: no exact or key duplicates and every FlightDate is in the month
+flights,06,drop empty columns,607577,607577,Div3Airport; Div3AirportID; Div3AirportSeqID; Div3WheelsOn; Div3TotalGTime; Div3LongestGTime; Div3WheelsOff; Div3TailNum; Div4Airport; Div4AirportID; Div4AirportSeqID; Div4WheelsOn; Div4TotalGTime; Div4LongestGTime; Div4WheelsOff; Div4TailNum; Div5Airport; Div5AirportID; Div5AirportSeqID; Div5WheelsOn; Div5TotalGTime; Div5LongestGTime; Div5WheelsOff; Div5TailNum; column109,CSV trailing-comma artefact (column109) and Div3-Div5 fields that are 100% empty in all three months
+flights,06,type columns,607577,607577,52 columns cast to numeric; FlightDate to DATE,"Text-to-number casts; clock times (HHMM), FIPS and flight numbers kept as text"
+flights,06,write cleaned file,607577,607577,all,No rows removed: no exact or key duplicates and every FlightDate is in the month
+db1c_market,04,drop empty columns,20369717,20369717,GateID,GateID is documented as 'Not used' and is 100% empty
+db1c_market,04,type columns,20369717,20369717,35 columns cast to numeric,Text-to-number casts; IDs and amounts
+db1c_market,04,write cleaned file,20369717,20369717,all,"No rows removed: MktID unique, no exact duplicates, all RpMonth in scope"
+db1c_market,05,drop empty columns,21322235,21322235,GateID,GateID is documented as 'Not used' and is 100% empty
+db1c_market,05,type columns,21322235,21322235,35 columns cast to numeric,Text-to-number casts; IDs and amounts
+db1c_market,05,write cleaned file,21322235,21322235,all,"No rows removed: MktID unique, no exact duplicates, all RpMonth in scope"
+db1c_market,06,drop empty columns,21733983,21733983,GateID,GateID is documented as 'Not used' and is 100% empty
+db1c_market,06,type columns,21733983,21733983,35 columns cast to numeric,Text-to-number casts; IDs and amounts
+db1c_market,06,write cleaned file,21733983,21733983,all,"No rows removed: MktID unique, no exact duplicates, all RpMonth in scope"
+db1c_ticket,04,type columns,12835558,12835558,none,BTS ships Ticket as typed Parquet inside the ZIP; types kept; row count equals the CSV in the same ZIP
+db1c_ticket,04,write cleaned file,12835558,12835558,all,"No rows removed: ItinID unique, no exact duplicates, all RpMonth in scope"
+db1c_ticket,05,type columns,13517709,13517709,none,BTS ships Ticket as typed Parquet inside the ZIP; types kept; row count equals the CSV in the same ZIP
+db1c_ticket,05,write cleaned file,13517709,13517709,all,"No rows removed: ItinID unique, no exact duplicates, all RpMonth in scope"
+db1c_ticket,06,type columns,13822006,13822006,none,BTS ships Ticket as typed Parquet inside the ZIP; types kept; row count equals the CSV in the same ZIP
+db1c_ticket,06,write cleaned file,13822006,13822006,all,"No rows removed: ItinID unique, no exact duplicates, all RpMonth in scope"
+traffic_capacity,04,type columns,37544,37544,27 columns cast to numeric,AIRCRAFT_TYPE and FIPS kept as text (leading zeros)
+traffic_capacity,04,write cleaned file,37544,37544,all,"No rows removed: repeated carrier/route/aircraft/class keys differ by UNIQUE_CARRIER_ENTITY/REGION (domestic vs international entity), so they are distinct records"
+traffic_capacity,05,type columns,38859,38859,27 columns cast to numeric,AIRCRAFT_TYPE and FIPS kept as text (leading zeros)
+traffic_capacity,05,write cleaned file,38859,38859,all,"No rows removed: repeated carrier/route/aircraft/class keys differ by UNIQUE_CARRIER_ENTITY/REGION (domestic vs international entity), so they are distinct records"
+traffic_capacity,06,type columns,38487,38487,27 columns cast to numeric,AIRCRAFT_TYPE and FIPS kept as text (leading zeros)
+traffic_capacity,06,write cleaned file,38487,38487,all,"No rows removed: repeated carrier/route/aircraft/class keys differ by UNIQUE_CARRIER_ENTITY/REGION (domestic vs international entity), so they are distinct records"
+airlines,,parse Description,1781,1781,airline_name; carrier_code,BTS format 'Name: CODE' split into two fields; original kept
+airports,,build airport dimension,6923,6923,city_state; airport_name_bts; iata_code; OurAirports fields,BTS lookup is ID+description only; the 3-letter code is taken from the Q2 fact files for the same ID; geography joined from OurAirports on that code

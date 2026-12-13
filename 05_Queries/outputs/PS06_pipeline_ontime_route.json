@@ -1,0 +1,53 @@
+[
+  {
+    "$match": {
+      "flag_arrival_eligible": 1
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "o": "$Origin",
+        "d": "$Dest"
+      },
+      "eligible": {
+        "$sum": 1
+      },
+      "on_time": {
+        "$sum": {
+          "$cond": [
+            {
+              "$lt": [
+                "$ArrDelay",
+                15
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$match": {
+      "eligible": {
+        "$gte": 200
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "o": "$_id.o",
+      "d": "$_id.d",
+      "eligible": 1,
+      "on_time_rate": {
+        "$divide": [
+          "$on_time",
+          "$eligible"
+        ]
+      }
+    }
+  }
+]

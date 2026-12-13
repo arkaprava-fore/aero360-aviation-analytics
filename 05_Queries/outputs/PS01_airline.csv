@@ -1,0 +1,14 @@
+airline,airline_name,scheduled_flights,cancelled,diverted,eligible_flights,on_time_flights,on_time_pct,mean_arr_delay_min,cancel_rate_pct
+NK,Spirit Air Lines,10823,402,21,10400,6806,65.44,19.05,3.71
+WN,Southwest Airlines Co.,359393,1528,940,356925,256803,71.95,9.86,0.43
+G4,Allegiant Air,33551,99,80,33372,24116,72.26,18.18,0.3
+F9,Frontier Airlines Inc.,56067,722,126,55219,40891,74.05,11.62,1.29
+AA,American Airlines Inc.,259742,4358,1124,254260,190068,74.75,12.76,1.68
+OH,PSA Airlines Inc.,62272,2097,221,59954,45186,75.37,12.8,3.37
+B6,JetBlue Airways,61260,379,195,60686,46962,77.39,6.56,0.62
+UA,United Air Lines Inc.,216442,1113,681,214648,169676,79.05,5.95,0.51
+OO,SkyWest Airlines Inc.,222782,3020,707,219055,173488,79.2,8.59,1.36
+MQ,Envoy Air,85140,2066,260,82814,67124,81.05,4.04,2.43
+YX,Republic Airline,94145,1883,239,92023,75969,82.55,0.8,2.0
+AS,Alaska Airlines Inc.,86297,526,141,85630,70743,82.61,0.45,0.61
+DL,Delta Air Lines Inc.,269317,2883,673,265761,220950,83.14,2.11,1.07

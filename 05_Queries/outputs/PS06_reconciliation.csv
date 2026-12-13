@@ -1,0 +1,5 @@
+check,mongodb,duckdb_parquet,match
+routes in all three sources meeting every floor,2783,2783,True
+top 10 routes identical and in the same order,DEN-OAK DFW-RNO MDW-LAX DFW-FAT HOU-LAX DFW-SMF LAX-HOU CLT-SEA DFW-ELP DFW-ORF,DEN-OAK DFW-RNO MDW-LAX DFW-FAT HOU-LAX DFW-SMF LAX-HOU CLT-SEA DFW-ELP DFW-ORF,True
+largest score difference in top 10,4.291876347950474e-05,0,True
+sensitivity: minimum top-10 overlap across 6 alternative schemes,0,,info

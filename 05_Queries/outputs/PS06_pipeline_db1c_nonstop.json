@@ -1,0 +1,104 @@
+[
+  {
+    "$match": {
+      "_id.ns": 1
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "o": "$_id.o",
+        "d": "$_id.d"
+      },
+      "fare_pax": {
+        "$sum": "$fare_pax"
+      },
+      "fare_sum": {
+        "$sum": "$fare_sum"
+      },
+      "carriers": {
+        "$push": {
+          "$cond": [
+            {
+              "$ne": [
+                "$_id.c",
+                "99"
+              ]
+            },
+            {
+              "c": "$_id.c",
+              "pax": "$pax"
+            },
+            "$$REMOVE"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$match": {
+      "fare_pax": {
+        "$gte": 100
+      }
+    }
+  },
+  {
+    "$addFields": {
+      "sp": {
+        "$sum": "$carriers.pax"
+      }
+    }
+  },
+  {
+    "$match": {
+      "sp": {
+        "$gt": 0
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "o": "$_id.o",
+      "d": "$_id.d",
+      "fare_pax": 1,
+      "mean_fare": {
+        "$divide": [
+          "$fare_sum",
+          "$fare_pax"
+        ]
+      },
+      "top_share": {
+        "$divide": [
+          {
+            "$max": "$carriers.pax"
+          },
+          "$sp"
+        ]
+      },
+      "hhi": {
+        "$sum": {
+          "$map": {
+            "input": "$carriers",
+            "in": {
+              "$pow": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$$this.pax",
+                        "$sp"
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+]

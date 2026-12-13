@@ -1,0 +1,48 @@
+[
+  {
+    "$group": {
+      "_id": {
+        "airline_id": "$DOT_ID_Reporting_Airline",
+        "o": "$OriginAirportID",
+        "d": "$DestAirportID",
+        "m": "$Month"
+      },
+      "airline": {
+        "$first": "$Reporting_Airline"
+      },
+      "origin": {
+        "$first": "$Origin"
+      },
+      "dest": {
+        "$first": "$Dest"
+      },
+      "scheduled": {
+        "$sum": 1
+      },
+      "cancelled": {
+        "$sum": "$Cancelled"
+      },
+      "diverted": {
+        "$sum": "$Diverted"
+      },
+      "CarrierDelay": {
+        "$sum": "$CarrierDelay"
+      },
+      "WeatherDelay": {
+        "$sum": "$WeatherDelay"
+      },
+      "NASDelay": {
+        "$sum": "$NASDelay"
+      },
+      "SecurityDelay": {
+        "$sum": "$SecurityDelay"
+      },
+      "LateAircraftDelay": {
+        "$sum": "$LateAircraftDelay"
+      }
+    }
+  },
+  {
+    "$out": "ps03_ontime_cells"
+  }
+]

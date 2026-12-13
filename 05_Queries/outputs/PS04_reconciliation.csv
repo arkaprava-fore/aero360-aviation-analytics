@@ -1,0 +1,10 @@
+check,mongodb,duckdb_parquet,match
+routes with >= 90 departures performed,5205,5205,True
+"routes whose seats, passengers, departures or flag differ",0,0,True
+routes flagged sustained_high,444,444,True
+routes flagged spike,1029,1029,True
+routes flagged sustained_low,410,410,True
+routes flagged normal,3322,3322,True
+share of class F passengers on eligible routes: 95.1%,209455774,220238636,info
+sensitivity: sustained-high routes if threshold = 0.80,,1418,info
+sensitivity: sustained-high routes if threshold = 0.90,,41,info

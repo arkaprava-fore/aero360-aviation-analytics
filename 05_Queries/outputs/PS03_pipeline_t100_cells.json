@@ -1,0 +1,29 @@
+[
+  {
+    "$match": {
+      "CLASS": "F"
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "airline_id": "$AIRLINE_ID",
+        "o": "$ORIGIN_AIRPORT_ID",
+        "d": "$DEST_AIRPORT_ID",
+        "m": "$MONTH"
+      },
+      "seats": {
+        "$sum": "$SEATS"
+      },
+      "passengers": {
+        "$sum": "$PASSENGERS"
+      },
+      "departures_performed": {
+        "$sum": "$DEPARTURES_PERFORMED"
+      }
+    }
+  },
+  {
+    "$out": "ps03_t100_cells"
+  }
+]

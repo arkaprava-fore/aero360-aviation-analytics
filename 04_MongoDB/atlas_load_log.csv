@@ -1,0 +1,15 @@
+collection,csv_rows,atlas_documents,match
+ps01_airline,13,13,True
+ps01_airline_route,3048,3048,True
+ps01_airline_route_monthly,9143,9143,True
+ps02_airport_hour,1218,1218,True
+ps02_airports,70,70,True
+ps03_load_factor_bands,5,5,True
+ps03_airline_route_month,13300,13300,True
+ps03_review_shortlist,15,15,True
+ps04_routes,5205,5205,True
+ps05_markets,25677,25677,True
+ps05_shortlist,25,25,True
+ps06_route_scores,2783,2783,True
+ps06_top10,10,10,True
+ps06_sensitivity,6,6,True

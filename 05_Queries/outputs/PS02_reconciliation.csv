@@ -1,0 +1,6 @@
+check,mongodb,duckdb_parquet,match
+"eligible airports (>= 5,000 scheduled departures)",70,70,True
+scheduled departures at eligible airports,1544008,1544008,True
+airport-hour cells (>= 100 taxi-out observations),1218,1218,True
+"cells whose counts, median taxi-out or mean delay differ",0,0,True
+share of all scheduled departures at eligible airports: 85.0%,1544008,1817231,info

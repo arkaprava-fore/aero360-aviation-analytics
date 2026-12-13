@@ -1,0 +1,13 @@
+check,mongodb,duckdb_parquet,match
+"joined cells (>= 50 scheduled, seats > 0)",13300,13300,True
+scheduled / cancelled / diverted in joined cells,1481899/17630/4331,1481899/17630/4331,True
+seats / passengers in joined cells,210175212/168556308,210175212/168556308,True
+"cells whose counts, seats or passengers differ",0,0,True
+"band < 70%: cells, cancellation rate",2060/0.0121,2060/0.0121,True
+"band 70-80%: cells, cancellation rate",4317/0.012,4317/0.012,True
+"band 80-85%: cells, cancellation rate",3075/0.012,3075/0.012,True
+"band 85-90%: cells, cancellation rate",2720/0.0118,2720/0.0118,True
+"band >= 90%: cells, cancellation rate",1128/0.011,1128/0.011,True
+Spearman load factor vs cancellation rate,0.0044,0.0044,True
+"On-Time cells (>= 50) matched to T-100: 100.0% of cells, 100.0% of flights",13300/1481899,13300/1481899,True
+"T-100 class F cells matched to On-Time: 63.0% of cells, 93.3% of passengers",29414/205578154,29414/205578154,True

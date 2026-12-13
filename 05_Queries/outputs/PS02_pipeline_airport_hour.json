@@ -1,0 +1,234 @@
+[
+  {
+    "$match": {
+      "OriginAirportID": {
+        "$in": [
+          13930,
+          11292,
+          10397,
+          11298,
+          14107,
+          12892,
+          11057,
+          12889,
+          14747,
+          13204,
+          14771,
+          10721,
+          11278,
+          12953,
+          11618,
+          13487,
+          11433,
+          14869,
+          12266,
+          10693,
+          14100,
+          13303,
+          14679,
+          12478,
+          10821,
+          10423,
+          11697,
+          13232,
+          15304,
+          11259,
+          14057,
+          15016,
+          12264,
+          12173,
+          14893,
+          14492,
+          12191,
+          13198,
+          12339,
+          13495,
+          11066,
+          14908,
+          14122,
+          14831,
+          11042,
+          14683,
+          14843,
+          11193,
+          14635,
+          13342,
+          12451,
+          13796,
+          14027,
+          10800,
+          13891,
+          13871,
+          13244,
+          13830,
+          10994,
+          14730,
+          10140,
+          13851,
+          10713,
+          10529,
+          10792,
+          10299,
+          13931,
+          14570,
+          14685,
+          11986
+        ]
+      },
+      "Cancelled": 0
+    }
+  },
+  {
+    "$addFields": {
+      "dep_hour": {
+        "$toInt": {
+          "$substrCP": [
+            "$CRSDepTime",
+            0,
+            2
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "airport_id": "$OriginAirportID",
+        "airport": "$Origin",
+        "dep_hour": "$dep_hour"
+      },
+      "departed_flights": {
+        "$sum": 1
+      },
+      "taxi": {
+        "$push": "$TaxiOut"
+      },
+      "dep_delay_n": {
+        "$sum": {
+          "$cond": [
+            {
+              "$ne": [
+                {
+                  "$type": "$DepDelay"
+                },
+                "missing"
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "mean_dep_delay_min": {
+        "$avg": "$DepDelay"
+      }
+    }
+  },
+  {
+    "$addFields": {
+      "sorted_taxi": {
+        "$sortArray": {
+          "input": {
+            "$filter": {
+              "input": "$taxi",
+              "cond": {
+                "$ne": [
+                  "$$this",
+                  null
+                ]
+              }
+            }
+          },
+          "sortBy": 1
+        }
+      }
+    }
+  },
+  {
+    "$addFields": {
+      "taxi_out_n": {
+        "$size": "$sorted_taxi"
+      }
+    }
+  },
+  {
+    "$match": {
+      "taxi_out_n": {
+        "$gte": 100
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "airport": "$_id.airport",
+      "airport_id": "$_id.airport_id",
+      "dep_hour": "$_id.dep_hour",
+      "departed_flights": 1,
+      "taxi_out_n": 1,
+      "dep_delay_n": 1,
+      "median_taxi_out_min": {
+        "$divide": [
+          {
+            "$add": [
+              {
+                "$arrayElemAt": [
+                  "$sorted_taxi",
+                  {
+                    "$floor": {
+                      "$divide": [
+                        {
+                          "$subtract": [
+                            {
+                              "$size": "$sorted_taxi"
+                            },
+                            1
+                          ]
+                        },
+                        2
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "$arrayElemAt": [
+                  "$sorted_taxi",
+                  {
+                    "$ceil": {
+                      "$divide": [
+                        {
+                          "$subtract": [
+                            {
+                              "$size": "$sorted_taxi"
+                            },
+                            1
+                          ]
+                        },
+                        2
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          2
+        ]
+      },
+      "mean_dep_delay_min": {
+        "$round": [
+          "$mean_dep_delay_min",
+          2
+        ]
+      }
+    }
+  },
+  {
+    "$sort": {
+      "median_taxi_out_min": -1,
+      "mean_dep_delay_min": -1
+    }
+  }
+]

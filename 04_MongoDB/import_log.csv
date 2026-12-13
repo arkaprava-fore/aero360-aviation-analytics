@@ -1,0 +1,21 @@
+collection,month,source,parquet_rows,inserted,counted_in_mongo,match,seconds,imported_at
+airlines,,airlines/airlines.parquet,1781,1781,,True,0,2026-12-13T16:33:53
+airlines,all,collection total,1781,1781,1781,True,,estimated=1781
+airports,,airports/airports.parquet,6923,6923,,True,0,2026-12-13T16:33:54
+airports,all,collection total,6923,6923,6923,True,,estimated=6923
+traffic_capacity,04,traffic_capacity/t100_segment_2026_04.parquet,37544,37544,37544,True,2,2026-12-13T16:33:56
+traffic_capacity,05,traffic_capacity/t100_segment_2026_05.parquet,38859,38859,38859,True,2,2026-12-13T16:33:58
+traffic_capacity,06,traffic_capacity/t100_segment_2026_06.parquet,38487,38487,38487,True,2,2026-12-13T16:34:00
+traffic_capacity,all,collection total,114890,114890,114890,True,,estimated=114890
+flights,04,flights/flights_2026_04.parquet,597919,597919,597919,True,41,2026-12-13T16:34:41
+flights,05,flights/flights_2026_05.parquet,611735,611735,611735,True,42,2026-12-13T16:35:23
+flights,06,flights/flights_2026_06.parquet,607577,607577,607577,True,44,2026-12-13T16:36:07
+flights,all,collection total,1817231,1817231,1817231,True,,estimated=1817231
+db1c_ticket,04,db1c_ticket/db1c_ticket_2026_04.parquet,12835558,12835558,,True,454,2026-12-13T16:43:53
+db1c_ticket,05,db1c_ticket/db1c_ticket_2026_05.parquet,13517709,13517709,,True,454,2026-12-13T16:51:27
+db1c_ticket,06,db1c_ticket/db1c_ticket_2026_06.parquet,13822006,13822006,,True,542,2026-12-13T17:00:29
+db1c_ticket,all,collection total,40175273,40175273,40175273,True,,estimated=40175273
+db1c_market,04,db1c_market/db1c_market_2026_04.parquet,20369717,20369717,,True,1117,2026-12-13T17:20:16
+db1c_market,05,db1c_market/db1c_market_2026_05.parquet,21322235,21322235,,True,1724,2026-12-13T17:49:00
+db1c_market,06,db1c_market/db1c_market_2026_06.parquet,21733983,21733983,,True,1917,2026-12-13T18:20:57
+db1c_market,all,collection total,63425935,63425935,63425935,True,,estimated=63425935

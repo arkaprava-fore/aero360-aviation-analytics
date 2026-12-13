@@ -1,0 +1,172 @@
+[
+  {
+    "$match": {
+      "CLASS": "F",
+      "SEATS": {
+        "$gt": 0
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "o": "$ORIGIN",
+        "d": "$DEST",
+        "m": "$MONTH"
+      },
+      "seats": {
+        "$sum": "$SEATS"
+      },
+      "pax": {
+        "$sum": "$PASSENGERS"
+      },
+      "dep": {
+        "$sum": "$DEPARTURES_PERFORMED"
+      }
+    }
+  },
+  {
+    "$sort": {
+      "_id.m": 1
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "o": "$_id.o",
+        "d": "$_id.d"
+      },
+      "seats": {
+        "$sum": "$seats"
+      },
+      "pax": {
+        "$sum": "$pax"
+      },
+      "dep": {
+        "$sum": "$dep"
+      },
+      "months": {
+        "$push": {
+          "m": "$_id.m",
+          "lf": {
+            "$divide": [
+              "$pax",
+              "$seats"
+            ]
+          },
+          "seats": "$seats",
+          "pax": "$pax"
+        }
+      }
+    }
+  },
+  {
+    "$match": {
+      "dep": {
+        "$gte": 90
+      }
+    }
+  },
+  {
+    "$addFields": {
+      "q2_lf": {
+        "$divide": [
+          "$pax",
+          "$seats"
+        ]
+      },
+      "n_months": {
+        "$size": "$months"
+      },
+      "high_months": {
+        "$size": {
+          "$filter": {
+            "input": "$months",
+            "cond": {
+              "$gte": [
+                "$$this.lf",
+                0.85
+              ]
+            }
+          }
+        }
+      },
+      "low_months": {
+        "$size": {
+          "$filter": {
+            "input": "$months",
+            "cond": {
+              "$lt": [
+                "$$this.lf",
+                0.6
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "$addFields": {
+      "flag": {
+        "$switch": {
+          "branches": [
+            {
+              "case": {
+                "$and": [
+                  {
+                    "$eq": [
+                      "$n_months",
+                      3
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      "$high_months",
+                      3
+                    ]
+                  }
+                ]
+              },
+              "then": "sustained_high"
+            },
+            {
+              "case": {
+                "$eq": [
+                  "$high_months",
+                  1
+                ]
+              },
+              "then": "spike"
+            },
+            {
+              "case": {
+                "$and": [
+                  {
+                    "$eq": [
+                      "$n_months",
+                      3
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      "$low_months",
+                      3
+                    ]
+                  }
+                ]
+              },
+              "then": "sustained_low"
+            }
+          ],
+          "default": "normal"
+        }
+      }
+    }
+  },
+  {
+    "$sort": {
+      "q2_lf": -1
+    }
+  }
+]

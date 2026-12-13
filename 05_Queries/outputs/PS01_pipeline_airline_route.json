@@ -1,0 +1,110 @@
+[
+  {
+    "$match": {
+      "flag_arrival_eligible": 1
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "airline": "$Reporting_Airline",
+        "airline_id": "$DOT_ID_Reporting_Airline",
+        "origin_id": "$OriginAirportID",
+        "dest_id": "$DestAirportID",
+        "origin": "$Origin",
+        "dest": "$Dest"
+      },
+      "eligible_flights": {
+        "$sum": 1
+      },
+      "on_time_flights": {
+        "$sum": {
+          "$cond": [
+            {
+              "$lt": [
+                "$ArrDelay",
+                15
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "mean_arr_delay_min": {
+        "$avg": "$ArrDelay"
+      }
+    }
+  },
+  {
+    "$match": {
+      "eligible_flights": {
+        "$gte": 200
+      }
+    }
+  },
+  {
+    "$addFields": {
+      "on_time_pct": {
+        "$round": [
+          {
+            "$multiply": [
+              100,
+              {
+                "$divide": [
+                  "$on_time_flights",
+                  "$eligible_flights"
+                ]
+              }
+            ]
+          },
+          2
+        ]
+      },
+      "late_flights": {
+        "$subtract": [
+          "$eligible_flights",
+          "$on_time_flights"
+        ]
+      },
+      "mean_arr_delay_min": {
+        "$round": [
+          "$mean_arr_delay_min",
+          2
+        ]
+      }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "airlines",
+      "localField": "_id.airline_id",
+      "foreignField": "_id",
+      "as": "al"
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "airline": "$_id.airline",
+      "airline_name": {
+        "$first": "$al.airline_name"
+      },
+      "origin": "$_id.origin",
+      "dest": "$_id.dest",
+      "origin_id": "$_id.origin_id",
+      "dest_id": "$_id.dest_id",
+      "eligible_flights": 1,
+      "on_time_flights": 1,
+      "late_flights": 1,
+      "on_time_pct": 1,
+      "mean_arr_delay_min": 1
+    }
+  },
+  {
+    "$sort": {
+      "on_time_pct": 1,
+      "eligible_flights": -1
+    }
+  }
+]

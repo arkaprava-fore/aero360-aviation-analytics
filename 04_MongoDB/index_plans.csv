@@ -1,0 +1,8 @@
+collection,index,purpose,query,returned,docs_examined_before,ms_before,plan_before,docs_examined_after,ms_after,plan_after,index_mb,decision
+flights,DOT_ID_Reporting_Airline_1_Month_1,carrier reliability by month (punctuality question),"{'DOT_ID_Reporting_Airline': 19790, 'Month': 6}",90247,1817231,6565,COLLSCAN,90247,200,FETCH>IXSCAN,8.7,kept
+flights,OriginAirportID_1_Month_1,airport departure delays / taxi-out (congestion question),"{'OriginAirportID': 10397, 'Month': 5}",27535,1817231,3945,COLLSCAN,27535,222,FETCH>IXSCAN,11.1,kept
+flights,FlightDate_1,date-range drill-down,"{'FlightDate': {'$gte': datetime.datetime(2026, 6, 1, 0, 0), '$lt': datetime.datetime(2026, 6, 8, 0, 0)}}",140388,1817231,3179,COLLSCAN,140388,565,FETCH>IXSCAN,10.1,kept
+traffic_capacity,ORIGIN_AIRPORT_ID_1_DEST_AIRPORT_ID_1_MONTH_1,route load factor (capacity question),"{'ORIGIN_AIRPORT_ID': 12892, 'DEST_AIRPORT_ID': 12478, 'MONTH': 4}",13,114890,376,COLLSCAN,13,4,FETCH>IXSCAN,1.3,kept
+traffic_capacity,AIRLINE_ID_1_MONTH_1,carrier capacity by month,"{'AIRLINE_ID': 19805, 'MONTH': 5}",3419,114890,103,COLLSCAN,3419,11,FETCH>IXSCAN,0.7,kept
+db1c_market,OriginAirportID_1_DestAirportID_1_RpMonth_1,market fares on a route (fare competition question),"{'OriginAirportID': 12892, 'DestAirportID': 12478, 'RpMonth': 4}",46476,63425935,163205,COLLSCAN,46476,10186,FETCH>IXSCAN,497.5,kept
+db1c_ticket,OriginAirportID_1_RpMonth_1,itinerary fares by origin,"{'OriginAirportID': 12892, 'RpMonth': 4}",407197,40175273,93521,COLLSCAN,407197,16541,FETCH>IXSCAN,228.7,kept

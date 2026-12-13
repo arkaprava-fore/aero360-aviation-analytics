@@ -1,0 +1,8 @@
+check,mongodb,duckdb_parquet,match
+markets with >= 100 fare-eligible passengers,25677,25677,True
+fare-eligible passengers in those markets,61615260,61615260,True
+"markets whose n, mean fare, HHI or carrier count differ",0,0,True
+share of all fare-eligible sampled passengers covered: 98.1%,61615260,62803436,info
+shortlist size at the base rule (top airline >= 70%),2751,,info
+sensitivity: shortlist size if top-airline cut = 50%,5328,,info
+sensitivity: shortlist size if top-airline cut = 90%,1291,,info

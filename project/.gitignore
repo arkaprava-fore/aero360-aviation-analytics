@@ -14,3 +14,4 @@ __pycache__/
 *.pyc
 04_MongoDB/atlas_uri*
 *.log
+06_Dashboard/fallback_charts/

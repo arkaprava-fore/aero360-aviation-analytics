@@ -66,7 +66,7 @@ project/
 ├── 04_MongoDB/                start script, Atlas loader, import, index and Atlas load logs
 ├── 05_Queries/                one script per problem statement
 │   └── outputs/               results (CSV), pipelines (JSON), reconciliation checks
-├── 06_Dashboard/              fallback screenshots of the dashboard charts
+├── 06_Dashboard/              fallback_screenshots/ of the Atlas Charts dashboard
 ├── 07_Documentation/          metric specification, data dictionary and model
 ├── requirements.txt
 └── .env.example
@@ -112,9 +112,8 @@ python -I 05_Queries/PS04_seat_capacity.py <root>
 python -I 05_Queries/PS05_fare_competition.py <root>
 python -I 05_Queries/PS06_route_priorities.py <root>      # uses PS04 and PS05 outputs
 
-# 5. Dashboard data and fallback images
+# 5. Dashboard data
 python -I 04_MongoDB/load_atlas_summaries.py <root>       # 14 summary collections to Atlas
-python -I 06_Dashboard/build_dashboard.py <root>
 ```
 
 Each analysis script stops with "reconciliation FAILED" if a MongoDB result does not match the DuckDB recomputation.
@@ -125,7 +124,7 @@ Each analysis script stops with "reconciliation FAILED" if a MongoDB result does
 
 - **Query:** `PS01_airline_punctuality.py`, `PS01_reconcile.py`, `PS01_chart.py`
 - **Output:** `PS01_airline_route.csv`: 3,048 airline-routes covering 67.5% of arrived flights. Robustness: at a 300-flight floor, 11 of the worst 15 are unchanged.
-- **Finding:** 11 of the 12 least punctual routes fly into San Francisco. Southwest LAS-SFO is on time 24.3% (n = 329), DEN-SFO 25.8% and BUR-SFO 28.2%, against 77.6% for all flights. LAS-SFO fell from 37.7% in April to 9.4% in June. At airline level, Spirit (NK) is lowest at 65.4%.
+- **Finding:** 11 of the 12 least punctual airline-routes involve San Francisco, 10 of them as arrivals. Southwest LAS-SFO is on time 24.3% (n = 329), DEN-SFO 25.8% and BUR-SFO 28.2%, against 77.6% for all flights. LAS-SFO fell from 37.7% in April to 9.4% in June. At airline level, Spirit (NK) is lowest at 65.4%.
 - **Recommendation:** start the punctuality plan with Southwest's SFO arrivals, adding schedule buffer and reviewing the evening rotation.
 - **Limitation:** on-time is measured on arrival. Cancelled and diverted flights are reported separately, not counted as late.
 
@@ -172,9 +171,20 @@ Each analysis script stops with "reconciliation FAILED" if a MongoDB result does
 
 ## Dashboard
 
-**Atlas Charts dashboard:** link to be added.
+**Atlas Charts dashboard (public):** https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/95dee318-fde3-4672-bc14-ce81b31464e7
 
-The dashboard reads the 14 reconciled summary collections in the Atlas database `aero360_dashboard`; each collection's count matches its CSV (`04_MongoDB/atlas_load_log.csv`). The full dataset stays in the local MongoDB. Fallback screenshots for the live demo are in `06_Dashboard/`.
+One chart per problem statement, each titled with its finding and owner, and described with its population, minimum volume and denominator. The charts read the 14 reconciled summary collections in the Atlas database `aero360_dashboard`; each collection's count matches its CSV (`04_MongoDB/atlas_load_log.csv`).
+
+| PS | Owner | Atlas chart | Collection | Fallback screenshot (`06_Dashboard/fallback_screenshots/`) |
+|---|---|---|---|---|
+| PS01 | Michellepreet Kaur | Bar: 12 least punctual airline-routes | `ps01_airline_route` | `PS01_least_punctual_routes.png` |
+| PS02 | Dhruv Singh | Heatmap: median taxi-out by hub and hour | `ps02_airport_hour` | `PS02_taxi_out_heatmap.png` |
+| PS03 | Bikash Kumar | Column: cancellation and diversion rate by load-factor band | `ps03_load_factor_bands` | `PS03_load_factor_disruption.png` |
+| PS04 | Tushar Raj | Bar: busiest routes over 85% full every month | `ps04_routes` | `PS04_sustained_high_routes.png` |
+| PS05 | Arkaprava Dey | Scatter: fare per mile against largest airline's share | `ps05_markets` | `PS05_fare_vs_dominance.png` |
+| PS06 | All members | Table: top 10 routes with action | `ps06_top10` | `PS06_top10_routes.png` |
+
+The whole dashboard is in `00_dashboard.png`. Use the screenshots if the live dashboard is slow during the presentation.
 
 ## Limitations
 

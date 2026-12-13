@@ -186,4 +186,4 @@ The dashboard reads the 14 reconciled summary collections in the Atlas database 
 
 ## Use of AI
 
-AI use: Claude (Anthropic) and ChatGPT were used to plan the project, write the download, cleaning and MongoDB query scripts, build the dashboard and draft the README. All results were checked against the source data by the team.
+AI use: Claude (Anthropic) and ChatGPT were used throughout the project. Data cleaning and preparation were carried out with AI assistance, following cleaning rules and thresholds reviewed and approved by Arkaprava Dey. AI also assisted with planning, the download and MongoDB query scripts, the charts and the documentation. All results were checked against the source data by the team.

@@ -181,7 +181,7 @@ One chart per problem statement, each titled with its finding and owner, and des
 | PS02 | Dhruv Singh | Heatmap: median taxi-out by hub and hour | `ps02_airport_hour` | `PS02_taxi_out_heatmap.png` |
 | PS03 | Bikash Kumar | Column: cancellation and diversion rate by load-factor band | `ps03_load_factor_bands` | `PS03_load_factor_disruption.png` |
 | PS04 | Tushar Raj | Bar: busiest routes over 85% full every month | `ps04_routes` | `PS04_sustained_high_routes.png` |
-| PS05 | Arkaprava Dey | Scatter: fare per mile against largest airline's share | `ps05_markets` | `PS05_fare_vs_dominance.png` |
+| PS05 | Arkaprava Dey | Scatter: fare per mile (Y axis, US cents per mile, shown up to 100) against largest airline's share (X axis, %) | `ps05_markets` | `PS05_fare_vs_dominance.png` |
 | PS06 | All members | Table: top 10 routes with action | `ps06_top10` | `PS06_top10_routes.png` |
 
 The whole dashboard is in `00_dashboard.png`. Use the screenshots if the live dashboard is slow during the presentation.

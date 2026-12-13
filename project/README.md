@@ -171,6 +171,24 @@ Each analysis script stops with "reconciliation FAILED" if a MongoDB result does
 
 ## Dashboard
 
+**Start here: Aero360 - Overview (public):** https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/a3e5b1df-7373-4e01-a250-50f7fa15f459
+
+The overview shows one headline number per problem statement; the link under each tile's title opens that problem's own dashboard. Each problem dashboard reads top to bottom: headline number (top left), main chart (top right), supporting chart (bottom). All are public and were checked in a signed-out browser.
+
+| PS | Owner | Public dashboard | Charts | Screenshot |
+|---|---|---|---|---|
+| Overview | All members | [Aero360 - Overview](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/a3e5b1df-7373-4e01-a250-50f7fa15f459) | 6 number tiles: 24.32, 37, 0.45, 444, 40.9, 2,783 | `00_parent.png` |
+| PS01 | Michellepreet Kaur | [Aero360 PS01](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/746f359e-3107-4baf-9e86-6fbbdb0098ec) | Number (lowest on-time %), bar (12 least punctual airline-routes), bar (on-time % by airline) | `PS01_dashboard.png` |
+| PS02 | Dhruv Singh | [Aero360 PS02](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/5e1ac905-14fe-49c4-b2f7-9fa32207564c) | Number (worst median taxi-out), heatmap (taxi-out by hub and hour), line (mean departure delay by hour) | `PS02_dashboard.png` |
+| PS03 | Bikash Kumar | [Aero360 PS03](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/28797666-79c4-4ee2-bb55-5f2141c2662c) | Number (diversion rate, fullest band), column (cancellation and diversion by band), stacked column (delay-cause shares by band) | `PS03_dashboard.png` |
+| PS04 | Tushar Raj | [Aero360 PS04](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/b7ca77a7-1d68-463a-8628-12fce4577588) | Number (sustained-high routes), bar (12 busiest sustained-high routes), donut (routes by load-factor pattern) | `PS04_dashboard.png` |
+| PS05 | Arkaprava Dey | [Aero360 PS05](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/c158b412-5398-4be4-a5ec-c3eb1964bf41) | Number (fare per mile where one airline has 90%+), scatter (fare per mile vs largest airline's share, Y up to 100 cents), column (passenger-weighted fare per mile by share band) | `PS05_dashboard.png` |
+| PS06 | All members | [Aero360 PS06](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/3dd7b272-aebe-4dc4-8d36-6db71bbfc469) | Number (routes scored), donut (top-10 action split), bar (sensitivity to re-weighting), table (top 10), scatter (all 2,783 routes) | `PS06_dashboard.png` |
+
+Screenshots are in `06_Dashboard/fallback_screenshots/`; use them if the live dashboards are slow during the presentation. The new dashboards read the same collections as the original one, plus `ps01_airline`, `ps06_route_scores` and `ps06_sensitivity` (all already loaded and reconciled). No new collections were added.
+
+### Original single dashboard
+
 **Atlas Charts dashboard (public):** https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/95dee318-fde3-4672-bc14-ce81b31464e7
 
 One chart per problem statement, each titled with its finding and owner, and described with its population, minimum volume and denominator. The charts read the 14 reconciled summary collections in the Atlas database `aero360_dashboard`; each collection's count matches its CSV (`04_MongoDB/atlas_load_log.csv`).

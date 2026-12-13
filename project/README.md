@@ -157,7 +157,7 @@ Each analysis script stops with "reconciliation FAILED" if a MongoDB result does
 - **Query:** `PS05_fare_competition.py`
 - **Output:** `PS05_markets.csv`: 25,677 markets covering 98.1% of sampled fares. `PS05_shortlist.csv` holds 2,751 markets where one airline has ≥ 70% and the fare is in the top quarter for its distance; the top 25 are listed. Sensitivity: 5,328 markets at a 50% cut-off, 1,291 at 90%.
 - **Finding:** where one airline carries 90% or more of passengers, fares average 40.9¢ per mile, against 24.2¢ where no airline has half: 69% more.
-- **Recommendation:** review fares or consider entry first in the largest dominated, high-fare markets: EWR-SFO (United 87%, $545), EWR-LAX (United 81%), IAD-SFO (United 96%) and MSP-LGA (Delta 94%).
+- **Recommendation:** review fares or consider entry first in the largest dominated, high-fare markets: SFO-EWR (United 87%, mean fare $545; $539.80 in the EWR-SFO direction), EWR-LAX (United 81%), IAD-SFO (United 96%) and MSP-LGA (Delta 94%).
 - **Limitation:** DB1C is a 40% sample, and fares exclude ancillary fees. Part of the fare gap reflects business-travel mix, not only competition.
 
 ### PS06 Shared decision: top 10 routes (all members)

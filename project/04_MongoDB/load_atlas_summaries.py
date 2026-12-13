@@ -1,4 +1,4 @@
-"""Load the small, reconciled summary tables to MongoDB Atlas for the Atlas Charts dashboard.
+"""Load the small, reconciled summary tables to MongoDB Atlas for the Atlas Charts dashboards.
 
 Usage: python -I load_atlas_summaries.py <project_root>
 Reads ATLAS_URI (or ATLAS_MONGO_URI) from <project_root>/.env; the URI is never printed.

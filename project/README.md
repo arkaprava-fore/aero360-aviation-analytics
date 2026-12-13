@@ -2,7 +2,7 @@
 
 Team project for Big Data Management & Analytics. We analyse US domestic flights from April to June 2026, covering punctuality, airport congestion, disruption, seat capacity and fares, and combine the results into one shared decision: which 10 routes need action first.
 
-The pipeline is: public BTS and OurAirports files → cleaned Parquet (DuckDB) → MongoDB `aviation_q2_2026` → aggregation pipelines → outputs reconciled against the cleaned data → Atlas Charts dashboard.
+The pipeline is: public BTS and OurAirports files → cleaned Parquet (DuckDB) → MongoDB `aviation_q2_2026` → aggregation pipelines → outputs reconciled against the cleaned data → Atlas Charts dashboards (an overview plus one per problem statement).
 
 ## Team
 
@@ -66,7 +66,7 @@ project/
 ├── 04_MongoDB/                start script, Atlas loader, import, index and Atlas load logs
 ├── 05_Queries/                one script per problem statement
 │   └── outputs/               results (CSV), pipelines (JSON), reconciliation checks
-├── 06_Dashboard/              fallback_screenshots/ of the Atlas Charts dashboard
+├── 06_Dashboard/              fallback_screenshots/ of the Atlas Charts dashboards (overview, one per PS, original single dashboard)
 ├── 07_Documentation/          metric specification, data dictionary and model
 ├── requirements.txt
 └── .env.example
@@ -76,7 +76,7 @@ project/
 
 ## Setup
 
-Requirements: Python 3.12, MongoDB 7 or later, and a MongoDB Atlas cluster for the dashboard.
+Requirements: Python 3.12, MongoDB 7 or later, and a MongoDB Atlas cluster for the dashboards.
 
 ```powershell
 pip install -r requirements.txt
@@ -123,6 +123,7 @@ Each analysis script stops with "reconciliation FAILED" if a MongoDB result does
 ### PS01 Airline punctuality (Michellepreet Kaur)
 
 - **Query:** `PS01_airline_punctuality.py`, `PS01_reconcile.py`, `PS01_chart.py`
+- **Dashboard:** [Aero360 PS01](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/746f359e-3107-4baf-9e86-6fbbdb0098ec) (screenshot `PS01_dashboard.png`)
 - **Output:** `PS01_airline_route.csv`: 3,048 airline-routes covering 67.5% of arrived flights. Robustness: at a 300-flight floor, 11 of the worst 15 are unchanged.
 - **Finding:** 11 of the 12 least punctual airline-routes involve San Francisco, 10 of them as arrivals. Southwest LAS-SFO is on time 24.3% (n = 329), DEN-SFO 25.8% and BUR-SFO 28.2%, against 77.6% for all flights. LAS-SFO fell from 37.7% in April to 9.4% in June. At airline level, Spirit (NK) is lowest at 65.4%.
 - **Recommendation:** start the punctuality plan with Southwest's SFO arrivals, adding schedule buffer and reviewing the evening rotation.
@@ -131,6 +132,7 @@ Each analysis script stops with "reconciliation FAILED" if a MongoDB result does
 ### PS02 Airport congestion (Dhruv Singh)
 
 - **Query:** `PS02_airport_congestion.py`
+- **Dashboard:** [Aero360 PS02](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/5e1ac905-14fe-49c4-b2f7-9fa32207564c) (screenshot `PS02_dashboard.png`)
 - **Output:** `PS02_airport_hour.csv`: 1,218 airport-hours across 70 airports, covering 85% of departures. Medians are exact.
 - **Finding:** at JFK, flights scheduled between 17:00 and 21:00 have a median taxi-out of 30 to 37 minutes, the highest of any airport-hour. Chicago O'Hare 16:00 to 18:00 is next, at 29 minutes with a mean departure delay of 32 minutes.
 - **Recommendation:** investigate JFK evenings first, then O'Hare's late afternoon.
@@ -139,6 +141,7 @@ Each analysis script stops with "reconciliation FAILED" if a MongoDB result does
 ### PS03 Schedule pressure and disruption (Bikash Kumar)
 
 - **Query:** `PS03_schedule_pressure.py`
+- **Dashboard:** [Aero360 PS03](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/28797666-79c4-4ee2-bb55-5f2141c2662c) (screenshot `PS03_dashboard.png`)
 - **Output:** `PS03_airline_route_month.csv` (13,300 cells), `PS03_load_factor_bands.csv`, `PS03_review_shortlist.csv`. Join coverage: 100% of On-Time cells match T-100; 93.3% of T-100 class F passengers match On-Time.
 - **Finding:** fuller flights are not cancelled more often: about 1.2% in every load-factor band (Spearman ρ = 0.004, still near zero at floors of 30 and 100). Diversions rise from 0.19% to 0.45%, and carrier and air-traffic delays take a larger share of delay minutes.
 - **Recommendation:** place spare aircraft and buffers on the specific full routes with cancellation spikes, for example PSA (OH) DFW-PNS in June: 18% cancelled at 90% load factor.
@@ -147,6 +150,7 @@ Each analysis script stops with "reconciliation FAILED" if a MongoDB result does
 ### PS04 Seat capacity (Tushar Raj)
 
 - **Query:** `PS04_seat_capacity.py`
+- **Dashboard:** [Aero360 PS04](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/b7ca77a7-1d68-463a-8628-12fce4577588) (screenshot `PS04_dashboard.png`)
 - **Output:** `PS04_routes.csv`: 5,205 routes covering 95.1% of class F passengers. 444 were over 85% full every month, 1,029 spiked in one month, and 410 stayed under 60% every month. Sensitivity: 1,418 routes at an 80% cut-off, 41 at 90%.
 - **Finding:** the largest always-full routes are LAX-JFK (91%, 2,517 departures), LAX-ORD (91%), and JFK-SFO and SFO-JFK (90 to 91%). Most always-empty routes are small island or commuter services such as HNL-LNY and ACK-BOS.
 - **Recommendation:** add seats on the largest always-full routes before the summer peak, and review capacity on the always-empty ones.
@@ -155,6 +159,7 @@ Each analysis script stops with "reconciliation FAILED" if a MongoDB result does
 ### PS05 Fares and competition (Arkaprava Dey)
 
 - **Query:** `PS05_fare_competition.py`
+- **Dashboard:** [Aero360 PS05](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/c158b412-5398-4be4-a5ec-c3eb1964bf41) (screenshot `PS05_dashboard.png`)
 - **Output:** `PS05_markets.csv`: 25,677 markets covering 98.1% of sampled fares. `PS05_shortlist.csv` holds 2,751 markets where one airline has ≥ 70% and the fare is in the top quarter for its distance; the top 25 are listed. Sensitivity: 5,328 markets at a 50% cut-off, 1,291 at 90%.
 - **Finding:** where one airline carries 90% or more of passengers, fares average 40.9¢ per mile, against 24.2¢ where no airline has half: 69% more.
 - **Recommendation:** review fares or consider entry first in the largest dominated, high-fare markets: SFO-EWR (United 87%, mean fare $545; $539.80 in the EWR-SFO direction), EWR-LAX (United 81%), IAD-SFO (United 96%) and MSP-LGA (Delta 94%).
@@ -163,6 +168,7 @@ Each analysis script stops with "reconciliation FAILED" if a MongoDB result does
 ### PS06 Shared decision: top 10 routes (all members)
 
 - **Query:** `PS06_route_definition_check.py`, `PS06_route_priorities.py`
+- **Dashboard:** [Aero360 PS06](https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/3dd7b272-aebe-4dc4-8d36-6db71bbfc469) (screenshot `PS06_dashboard.png`)
 - **Output:** `PS06_route_scores.csv` (2,783 eligible routes), `PS06_top10.csv`, `PS06_sensitivity.csv`. The DuckDB recomputation gives the same top 10 in the same order.
 - **Method:** each route is ranked on how full it is (PS04), how late it runs (PS01 method) and how dominated it is by one airline (PS05). The score is the average of the three percentile ranks, with equal weights. The action is the factor on which the route ranks worst.
 - **Finding:** every top-10 route is about 90% full, on time only 56 to 67% of the time, and flown by a single airline, so that airline can act on it alone.
@@ -187,11 +193,11 @@ The overview shows one headline number per problem statement; the link under eac
 
 Screenshots are in `06_Dashboard/fallback_screenshots/`; use them if the live dashboards are slow during the presentation. The new dashboards read the same collections as the original one, plus `ps01_airline`, `ps06_route_scores` and `ps06_sensitivity` (all already loaded and reconciled). No new collections were added.
 
-### Original single dashboard
+### Original single dashboard (kept for reference)
 
-**Atlas Charts dashboard (public):** https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/95dee318-fde3-4672-bc14-ce81b31464e7
+**Atlas Charts dashboard "Aero360" (public):** https://charts.mongodb.com/charts-project-0-aoqeuyu/public/dashboards/95dee318-fde3-4672-bc14-ce81b31464e7
 
-One chart per problem statement, each titled with its finding and owner, and described with its population, minimum volume and denominator. The charts read the 14 reconciled summary collections in the Atlas database `aero360_dashboard`; each collection's count matches its CSV (`04_MongoDB/atlas_load_log.csv`).
+Built first, before the per-PS dashboards above: one chart per problem statement, each titled with its finding and owner, and described with its population, minimum volume and denominator. The charts read the 14 reconciled summary collections in the Atlas database `aero360_dashboard`; each collection's count matches its CSV (`04_MongoDB/atlas_load_log.csv`).
 
 | PS | Owner | Atlas chart | Collection | Fallback screenshot (`06_Dashboard/fallback_screenshots/`) |
 |---|---|---|---|---|
@@ -202,7 +208,7 @@ One chart per problem statement, each titled with its finding and owner, and des
 | PS05 | Arkaprava Dey | Scatter: fare per mile (Y axis, US cents per mile, shown up to 100) against largest airline's share (X axis, %) | `ps05_markets` | `PS05_fare_vs_dominance.png` |
 | PS06 | All members | Table: top 10 routes with action | `ps06_top10` | `PS06_top10_routes.png` |
 
-The whole dashboard is in `00_dashboard.png`. Use the screenshots if the live dashboard is slow during the presentation.
+The whole original dashboard is in `00_dashboard.png`. Each of these six charts is also the headline chart on its PS dashboard.
 
 ## Limitations
 

@@ -65,4 +65,4 @@ Every column of every table is profiled in `01_Data/Documentation/validation/pro
   - Example: the DB1C market route lookup went from 63.4 M to 46 k documents examined.
 - **Two deployments.**
   - The full data (about 11 GB) runs on a local MongoDB.
-  - The 14 small reconciled summary collections are loaded into MongoDB Atlas (`aero360_dashboard`) for the Atlas Charts dashboard, which stays within the free tier.
+  - The 14 small reconciled summary collections are loaded into MongoDB Atlas (`aero360_dashboard`) for the Atlas Charts dashboards (an overview plus one per problem statement), which stays within the free tier.

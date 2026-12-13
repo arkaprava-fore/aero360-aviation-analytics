@@ -67,7 +67,7 @@ python -I 05_Queries/PS03_schedule_pressure.py D:\Aero360\project
 python -I 05_Queries/PS04_seat_capacity.py D:\Aero360\project
 python -I 05_Queries/PS05_fare_competition.py D:\Aero360\project
 python -I 05_Queries/PS06_route_priorities.py D:\Aero360\project          # needs PS04 and PS05 outputs
-python -I 06_Dashboard/build_dashboard.py D:\Aero360\project             # dashboard.html + PNG charts
+python -I 06_Dashboard/build_dashboard.py D:\Aero360\project             # fallback PNG charts
 python -I 04_MongoDB/load_atlas_summaries.py D:\Aero360\project         # 14 summary collections -> Atlas (needs ATLAS_URI in .env)
 ```
 
@@ -108,7 +108,7 @@ Definitions, formulas and minimum volumes for every PS are in `07_Documentation/
 
 ## Dashboard
 
-Open **`06_Dashboard/dashboard.html`** in any browser; it works offline. It shows an overview strip and 7 charts, each with a plain-English insight and recommendation. It is built by `06_Dashboard/build_dashboard.py` from the reconciled CSVs only. The same charts are saved as PNGs for slides and as the fallback:
+**Atlas Charts dashboard: link to be added.** It is built on the summary collections in the Atlas database `aero360_dashboard`. Fallback screenshots of each chart for the live demo, built by `06_Dashboard/build_dashboard.py` from the reconciled CSVs:
 
 | Order | File (`06_Dashboard/fallback_charts`) | Talk slot (12 min) |
 |---|---|---|
@@ -147,7 +147,7 @@ All sources are public. The BTS files are US Government releases from transtats.
 | Problem statements and owners | Team table; `07_Documentation/metric_specification.md` |
 | Validated dataset and model | `07_Documentation/data_dictionary_and_model.md`; `01_Data/Documentation/validation/` |
 | Reproducible analysis | `05_Queries/*.py`; `05_Queries/outputs/` (results, pipeline JSON, reconciliation CSVs) |
-| Working dashboard | Atlas Charts link: _to be added_; offline dashboard `06_Dashboard/dashboard.html`; fallback PNGs in `06_Dashboard/fallback_charts/` |
+| Working dashboard | Atlas Charts link: _to be added_; fallback PNGs in `06_Dashboard/fallback_charts/` |
 | Inferences and recommendations | "Key insights and recommendations" section above |
 | Slide deck | `presentation/` (_to be added_) |
 | Credentials | `.env` (git-ignored); template `.env.example` |

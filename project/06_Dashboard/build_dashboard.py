@@ -1,8 +1,7 @@
-"""Builds the Aero360 dashboard from the reconciled CSVs only (05_Queries/outputs).
+"""Builds the fallback PNG charts (screenshots for the Atlas Charts dashboard) from the reconciled CSVs only.
 
 Usage: python -I build_dashboard.py <project_root>
-Output: 06_Dashboard/dashboard.html (open in any browser, works offline) and
-        06_Dashboard/fallback_charts/0*_*.png (same charts as PNG, for slides and screenshots).
+Output: 06_Dashboard/fallback_charts/0*_*.png (demo fallback if the live Atlas dashboard is unavailable).
 Style: one accent colour for the item that matters, greys for context, insight-style titles,
        units, population and denominator stated under every chart.
 """
@@ -185,50 +184,4 @@ ax.set_xlim(0, 11.5); ax.set_xlabel("Routes still in the top 10"); ax.set_xticks
 finish(fig, "07_PS06_sensitivity.png", "PS06  The top 10 holds when the weights change: 8 to 10 routes stay",
        "Accent = re-weighting (0.5 / 0.25 / 0.25). Grey = removing a factor completely, which changes the question being asked (e.g. without 'how full' the list becomes SFO's late short-haul routes).")
 
-# ---------------- HTML dashboard
-def card(img, h, ins, rec):
-    return f"""<section class="card"><h2>{html.escape(h)}</h2><img src="fallback_charts/{img}" alt="{html.escape(h)}">
-<div class="txt"><p><b>Key insight.</b> {html.escape(ins)}</p><p class="rec"><b>Recommendation.</b> {html.escape(rec)}</p></div></section>"""
-
-kpi = "".join(f'<div class="kpi"><div class="v">{v}</div><div class="l">{l}</div><div class="s">{s}</div></div>' for v, l, s in KPI)
-page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aero360 dashboard: US domestic aviation, Q2 2026</title>
-<style>
-:root {{ --ink:{INK}; --muted:{MUTED}; --acc:{ACC}; --line:#E4E7EB; --bg:#F7F8FA; }}
-* {{ box-sizing:border-box; }}
-body {{ margin:0; font-family:"Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color:var(--ink); background:var(--bg); }}
-header {{ padding:28px 40px 8px; }}
-header h1 {{ margin:0; font-size:28px; letter-spacing:-0.3px; }}
-header p {{ margin:6px 0 0; color:var(--muted); }}
-.kpis {{ display:grid; grid-template-columns:repeat(6, 1fr); gap:14px; padding:18px 40px; }}
-.kpi {{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }}
-.kpi .v {{ font-size:28px; font-weight:700; }} .kpi .l {{ font-size:14px; margin-top:2px; }} .kpi .s {{ font-size:11.5px; color:var(--muted); margin-top:6px; }}
-.kpi:nth-child(2) .v {{ color:var(--acc); }}
-main {{ display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:8px 40px 40px; }}
-.card {{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; }}
-.card.wide {{ grid-column:1 / -1; }}
-.card h2 {{ margin:0 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:0.8px; color:var(--muted); }}
-.card img {{ width:100%; height:auto; display:block; }}
-.txt p {{ margin:10px 0 0; line-height:1.5; font-size:14px; }}
-.txt .rec {{ border-left:3px solid var(--acc); padding-left:10px; }}
-footer {{ padding:0 40px 30px; color:var(--muted); font-size:12px; line-height:1.6; }}
-@media (max-width:1100px) {{ .kpis {{ grid-template-columns:repeat(3,1fr); }} main {{ grid-template-columns:1fr; }} }}
-</style></head><body>
-<header><h1>Aero360 · US domestic aviation, Q2 2026</h1>
-<p>Five questions for five decision-makers, plus one shared decision. April to June 2026, BTS public data, MongoDB pipelines, each result checked against an independent recomputation.</p></header>
-<div class="kpis">{kpi}</div>
-<main>
-{card(*cards[0])}{card(*cards[1])}{card(*cards[2])}{card(*cards[3])}
-<section class="card wide"><h2>{html.escape(cards[4][1])}</h2><img src="fallback_charts/{cards[4][0]}" alt="PS05"><div class="txt"><p><b>Key insight.</b> {html.escape(cards[4][2])}</p><p class="rec"><b>Recommendation.</b> {html.escape(cards[4][3])}</p></div></section>
-<section class="card wide"><h2>{html.escape(cards[5][1])}</h2><img src="fallback_charts/{cards[5][0]}" alt="PS06 top 10">
-<img src="fallback_charts/07_PS06_sensitivity.png" alt="PS06 sensitivity" style="max-width:820px;margin-top:10px">
-<div class="txt"><p><b>Key insight.</b> {html.escape(cards[5][2])}</p><p class="rec"><b>Recommendation.</b> {html.escape(cards[5][3])}</p></div></section>
-</main>
-<footer>Sources: BTS On-Time Reporting Carrier Performance; BTS T-100 Domestic Segment (all carriers, service class F); BTS DB1C Market (40% ticket sample); BTS and OurAirports lookups.
-Definitions and thresholds: 07_Documentation/metric_specification.md. Reconciliation files: 05_Queries/outputs/PS0x_reconciliation.csv. Findings are descriptive or associative, not causal.</footer>
-</body></html>"""
-import base64, re  # embed the PNGs so dashboard.html is one self-contained file
-page = re.sub(r'src="fallback_charts/([^"]+)"', lambda m: 'src="data:image/png;base64,' +
-              base64.b64encode(open(os.path.join(PNG, m.group(1)), "rb").read()).decode() + '"', page)
-open(os.path.join(DASH, "dashboard.html"), "w", encoding="utf-8").write(page)
-print("dashboard built")
+print("fallback charts built")

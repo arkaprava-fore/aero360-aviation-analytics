@@ -30,8 +30,8 @@ Every column of every table is profiled in `01_Data/Documentation/validation/pro
 | traffic_capacity | SEATS, PASSENGERS, DEPARTURES_PERFORMED | int | counts per month | Capacity, traffic, flights flown | never missing; 0 is a real value |
 | traffic_capacity | CLASS | str | F, L, G, P… | Service class; F = scheduled passenger/cargo service | never missing |
 | db1c_market | Origin, Dest, OriginAirportID, DestAirportID | str, int | IATA, BTS ID | Directional O&D market | null airport ID on a few rows |
-| db1c_market | MktCarrier | str | IATA; 99 = more than one carrier | Marketing carrier | never missing |
-| db1c_market | MktCoupons | int | 1 = nonstop | Flight coupons in the market | never missing |
+| db1c_market | MktCarrier | str | IATA; 99 = more than one carrier (left out of PS05/PS06 market shares) | Marketing carrier | never missing |
+| db1c_market | MktCoupons | int | 1 = one flight coupon, the nonstop proxy used in PS06 | Flight coupons in the market | never missing |
 | db1c_market | MktAmount | float | USD, one-way market fare | Fare for the market | missing fare (flag_fare_missing = 1) |
 | db1c_market | Passengers | int | always 1 | Sampled passengers | never missing |
 | db1c_market | NonStopMiles | float | miles | Great-circle distance | never missing |
@@ -47,7 +47,7 @@ Every column of every table is profiled in `01_Data/Documentation/validation/pro
 | traffic_capacity | airlines | AIRLINE_ID = `_id` | 100% |
 | db1c_market | db1c_ticket | ItinID | 100% both ways |
 | flights route | traffic_capacity route | carrier + origin + dest + month | 99.99% (T-100 → On-Time 99.4%) |
-| flights, traffic_capacity, db1c_market | each other (PS06) | directional airport pair | 6,318 routes in all three sources carry 99.2% of flights |
+| flights, traffic_capacity, db1c_market | each other (PS06) | directional airport pair | 6,589 routes are in all three sources; the 6,318 that also meet the DB1C sample floor carry 99.2% of flights |
 
 ## Why this model (storage and modelling choices)
 

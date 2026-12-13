@@ -1,0 +1,16 @@
+# Data is too large for GitHub; it is rebuilt from the sources listed in README.md
+01_Data/Raw/
+02_Cleaned_Data/
+04_MongoDB/data/
+04_MongoDB/log/
+*.parquet
+*.zip
+
+# Secrets: never commit credentials
+.env
+
+# Python
+__pycache__/
+*.pyc
+04_MongoDB/atlas_uri*
+*.log

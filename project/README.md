@@ -38,37 +38,37 @@ Every file's URL, SHA-256, row count and month check is in `01_Data/Documentatio
 | `04_MongoDB` | `start_mongodb.ps1`, `import_log.csv` (counts match the source), `index_plans.csv` (explain before and after each index) |
 | `05_Queries` | One script per problem statement; `outputs/` holds the CSV results, the exact pipelines as JSON and the reconciliation CSVs |
 | `06_Dashboard/fallback_charts` | One PNG chart per problem statement (dashboard fallback) |
-| `07_Documentation` | `metric_specification.md`: one page with the owner, decision, unit, formula, eligibility, minimum volume, fields and chart for each PS |
+| `07_Documentation` | `data_dictionary_and_model.md`: what one document represents, field dictionary, relationships with match rates, and why the MongoDB model is referenced rather than embedded. `metric_specification.md`: one page with the owner, decision, unit, formula, eligibility, minimum volume, fields and chart for each PS |
 
 ## Setup and run order
 
-Requirements: Python 3.12, MongoDB 7+ (local), and `pip install -r requirements.txt`. Copy `.env.example` to `.env` for any Atlas connection; **never commit `.env`**.
+All paths below are relative to the `project/` folder (pass its full path as the root argument). Requirements: Python 3.12, MongoDB 7+ (local), and `pip install -r requirements.txt`. Copy `.env.example` to `.env` for any Atlas connection; **never commit `.env`**.
 
 ```powershell
 # 1. data and manifest
-python -I 03_Python_Scripts/download_t100.py D:\Aero360        # On-Time / DB1C / lookups: URLs in the manifest
-python -I 03_Python_Scripts/build_manifest.py D:\Aero360
+python -I 03_Python_Scripts/download_t100.py D:\Aero360\project        # On-Time / DB1C / lookups: URLs in the manifest
+python -I 03_Python_Scripts/build_manifest.py D:\Aero360\project
 # 2. staging, profiling, cleaning, join checks
-python -I 03_Python_Scripts/p2_stage.py D:\Aero360
-python -I 03_Python_Scripts/p2_profile.py D:\Aero360
-python -I 03_Python_Scripts/p2_clean.py D:\Aero360
-python -I 03_Python_Scripts/p2_joins.py D:\Aero360
+python -I 03_Python_Scripts/p2_stage.py D:\Aero360\project
+python -I 03_Python_Scripts/p2_profile.py D:\Aero360\project
+python -I 03_Python_Scripts/p2_clean.py D:\Aero360\project
+python -I 03_Python_Scripts/p2_joins.py D:\Aero360\project
 # 3. MongoDB (project instance on port 27018), import, indexes
 powershell -File 04_MongoDB/start_mongodb.ps1
-python -I 03_Python_Scripts/p3_import.py D:\Aero360
-python -I 03_Python_Scripts/p3_indexes.py D:\Aero360
+python -I 03_Python_Scripts/p3_import.py D:\Aero360\project
+python -I 03_Python_Scripts/p3_indexes.py D:\Aero360\project
 # 4. analyses (each: MongoDB pipeline -> CSV -> DuckDB reconciliation -> chart)
-python -I 05_Queries/PS06_route_definition_check.py D:\Aero360
-python -I 05_Queries/PS01_airline_punctuality.py D:\Aero360
-python -I 05_Queries/PS01_reconcile.py D:\Aero360
-python -I 05_Queries/PS01_chart.py D:\Aero360
-python -I 05_Queries/PS02_airport_congestion.py D:\Aero360
-python -I 05_Queries/PS03_schedule_pressure.py D:\Aero360
-python -I 05_Queries/PS04_seat_capacity.py D:\Aero360
-python -I 05_Queries/PS05_fare_competition.py D:\Aero360
-python -I 05_Queries/PS06_route_priorities.py D:\Aero360          # needs PS04 and PS05 outputs
-python -I 06_Dashboard/build_dashboard.py D:\Aero360             # dashboard.html + PNG charts
-python -I 04_MongoDB/load_atlas_summaries.py D:\Aero360         # 14 summary collections -> Atlas (needs ATLAS_URI in .env)
+python -I 05_Queries/PS06_route_definition_check.py D:\Aero360\project
+python -I 05_Queries/PS01_airline_punctuality.py D:\Aero360\project
+python -I 05_Queries/PS01_reconcile.py D:\Aero360\project
+python -I 05_Queries/PS01_chart.py D:\Aero360\project
+python -I 05_Queries/PS02_airport_congestion.py D:\Aero360\project
+python -I 05_Queries/PS03_schedule_pressure.py D:\Aero360\project
+python -I 05_Queries/PS04_seat_capacity.py D:\Aero360\project
+python -I 05_Queries/PS05_fare_competition.py D:\Aero360\project
+python -I 05_Queries/PS06_route_priorities.py D:\Aero360\project          # needs PS04 and PS05 outputs
+python -I 06_Dashboard/build_dashboard.py D:\Aero360\project             # dashboard.html + PNG charts
+python -I 04_MongoDB/load_atlas_summaries.py D:\Aero360\project         # 14 summary collections -> Atlas (needs ATLAS_URI in .env)
 ```
 
 Each analysis script stops with "reconciliation FAILED" if any MongoDB result differs from the independent DuckDB recomputation on the cleaned Parquet. All six currently pass.
@@ -131,6 +131,26 @@ The `PS0x_*.png` files in the same folder are the more detailed charts written b
 - **PS04 Capacity.** 444 routes were more than 85% full in every month, led by LAX-JFK at 91% across 2,517 flights, while 410 routes stayed below 60%. *Recommendation:* add seats on the biggest always-full routes before summer, and review the always-empty ones.
 - **PS05 Fares.** Where one airline carries 90% or more of passengers, people pay 69% more per mile. *Recommendation:* review fares or consider entry on Newark-San Francisco, Newark-Los Angeles, Dulles-San Francisco and Minneapolis-LaGuardia.
 - **PS06 Shared decision.** The top 10 routes are full, late and flown by one airline, so that airline can act alone. *Recommendation:* fix reliability first on 6 routes, led by Denver-Oakland (56% on time), and add seats on 4 routes, led by Dallas-Sacramento. The list keeps 8 to 10 of its 10 routes when the weights change.
+
+## Individual contributions
+
+Each member owns one problem statement end to end: its question, eligibility rules, query, reconciliation, chart, inference and Q&A defence. The owners are listed in the Team table. PS06 is the shared group decision: it combines PS01 (punctuality), PS04 (seat capacity) and PS05 (fares and competition) into one ranked list, and every member presents and defends it together.
+
+## Data licence and access
+
+All sources are public. The BTS files are US Government releases from transtats.bts.gov, and OurAirports is in the public domain. The raw files (about 21 GB) are not redistributed here because of their size. Every file's download URL, checksum and row count is in `01_Data/Documentation/download_manifest.csv`, and the scripts above rebuild everything from them.
+
+## Submission checklist
+
+| Item | Where |
+|---|---|
+| Problem statements and owners | Team table; `07_Documentation/metric_specification.md` |
+| Validated dataset and model | `07_Documentation/data_dictionary_and_model.md`; `01_Data/Documentation/validation/` |
+| Reproducible analysis | `05_Queries/*.py`; `05_Queries/outputs/` (results, pipeline JSON, reconciliation CSVs) |
+| Working dashboard | Atlas Charts link: _to be added_; offline dashboard `06_Dashboard/dashboard.html`; fallback PNGs in `06_Dashboard/fallback_charts/` |
+| Inferences and recommendations | "Key insights and recommendations" section above |
+| Slide deck | `presentation/` (_to be added_) |
+| Credentials | `.env` (git-ignored); template `.env.example` |
 
 ## Use of AI
 
